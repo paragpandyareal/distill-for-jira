@@ -50,6 +50,15 @@ export function summaryOf(p) {
   return `${p.key}: ${p.kind}`;
 }
 
+// The change in full, exactly as the person must see it before saying yes.
+export function changeText(p) {
+  if (p.kind === 'comment') return `Add comment: ${p.text}`;
+  // The account id is what gets written; two people can share a name (review 1 of chat approval).
+  if (p.kind === 'assign') return `Assignee: ${p.from || 'Unassigned'} -> ${p.accountId ? `${p.assigneeName || '?'} (account ${p.accountId})` : 'Unassigned'}`;
+  if (p.kind === 'transition') return `Status: ${p.from || '?'} -> ${p.toStatus}`;
+  return null;
+}
+
 const live = (p, now) => p && Date.parse(p.at) + PROPOSAL_HOURS * 3600000 > now;
 
 // store: { set(key, value, opts), get(key), list(prefix, limit), delete(key) } so tests can pass a fake.
@@ -66,7 +75,7 @@ export function proposalsFor(store) {
       // Review 2 of A1: report exactly which saves worked, so a partial failure is never called "none saved".
       const done = await Promise.allSettled(ps.map((p) => store.set(keyFor(accountId, p.id), p, { ttl: { unit: 'DAYS', value: 1 } })));
       const ok = ps.filter((_, i) => done[i].status === 'fulfilled');
-      return { saved: ok.map((p) => ({ id: p.id, summary: summaryOf(p) })), notSaved: staged.length - ps.length, failed: ps.length - ok.length };
+      return { saved: ok.map((p) => ({ id: p.id, summary: summaryOf(p), change: changeText(p) })), notSaved: staged.length - ps.length, failed: ps.length - ok.length };
     },
     async get(accountId, id, now = Date.now()) {
       if (!ACCOUNT.test(accountId) || !ID.test(String(id))) return null;

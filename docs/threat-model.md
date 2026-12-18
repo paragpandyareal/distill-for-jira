@@ -15,6 +15,7 @@ Known gaps are listed at the end and in [`evidence/LIMITATIONS.md`](evidence/LIM
   gets a short answer       <── MCP ──        hides email addresses in the answer, saves a receipt
                                               
   You, on the Distill page in Jira:           Approvals: approve -> applied AS YOU; reject -> nothing changes
+                                              (optional, off by default: approve in the AI chat, see below)
 ```
 
 ## Trust boundary
@@ -38,9 +39,17 @@ Known gaps are listed at the end and in [`evidence/LIMITATIONS.md`](evidence/LIM
 
 | Change | Who | How it is limited | Enforced in |
 |---|---|---|---|
-| Comment, assign, move a status | Only the person the suggestion belongs to, by pressing Approve on the Distill page | Applied as that person (Jira's permissions apply); the work item is re-checked when approving; refused if Jira changed since the page showed it; suggestions expire after 24 h; at most 100 waiting | `apply.js` (the only writer for suggestions, loaded only by the page's resolver), `proposals.js` |
+| Comment, assign, move a status | Only the person the suggestion belongs to, by pressing Approve on the Distill page, or in their AI chat if they switched that on | Applied as that person (Jira's permissions apply); the work item is re-checked when approving; refused if Jira changed since the page showed it; suggestions expire after 24 h; at most 100 waiting | `apply.js` (the only writer for suggestions, loaded only by the page's resolver and `chatapprove.js`), `proposals.js` |
 | Add or remove practice work items | The person pressing the button on the Practice data tab | Refused unless the person can create AND delete in that project; Remove deletes only the work items this batch recorded creating, still labelled `distill-demo`, still in that project, created by that person | `seed.js` (page only) |
 | Anything else | Nobody: the AI, the Rovo agent and every script can only suggest | | |
+
+### Approving in the AI chat (optional, off by default)
+
+| Question | Answer |
+|---|---|
+| Who can switch it on? | Only the person, on the Distill page (`resolver.js`, `chatsetting.js`). No script, AI tool or Rovo action can. It ends after 30 days, and anything unclear counts as off |
+| What can the tool do? | Apply ONE of that person's own waiting suggestions per call, and only if the work item key and the full text of the change sent in match what is stored, so the AI app's question shows the real change. Over 1,000 characters is refused (approve it in Jira) |
+| What can Distill NOT promise? | That the AI app really asked. In our own test on 19 Dec 2026, Claude in Auto mode applied a suggestion without showing a question; with the tool set to "Always ask" it asked, and declining wrote nothing. This is why Jira stays the default, and why the switch says so |
 
 ## Records
 

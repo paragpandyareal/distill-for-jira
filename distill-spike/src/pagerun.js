@@ -19,12 +19,12 @@ export async function runFromPage(code, request, meta = {}) {
 export async function listReceipts(store, accountId, limit = 30) {
   const n = Math.max(1, Math.min(100, Math.floor(Number(limit)) || 30));
   const rows = await receiptsFor(store).list(accountId, n);
-  return rows.map(({ id, at, source, ok, code, codeTooBig, shape, answerChars, errorKind, warningCount, stats, proposalIds, applied }) => ({
+  return rows.map(({ id, at, source, ok, code, codeTooBig, shape, answerChars, errorKind, warningCount, stats, proposalIds, applied, via }) => ({
     id, at, source, ok, code, canRerun: !!code && !codeTooBig, title: questionTitle(code),
     firstLine: String(code ?? '').split('\n').find((l) => l.trim() && !l.trim().startsWith('//'))?.trim().slice(0, 120) ?? '',
     shape, answerChars, errorKind, warningCount, stats,
     // v3.3: a run that proposed changes, and an approval (which has no script, so it cannot be re-run).
-    proposed: proposalIds?.length || 0, applied: applied || null,
+    proposed: proposalIds?.length || 0, applied: applied || null, via: via || null,
   }));
 }
 

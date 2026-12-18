@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
   Heading, Text, SectionMessage, Stack, Inline, Lozenge, Tabs, TabList, Tab, TabPanel,
-  Select, TextArea, Textfield, Button, CodeBlock, Label, Spinner, Strong, Box, Code, Link, DynamicTable, xcss,
+  Select, TextArea, Textfield, Button, CodeBlock, Label, Spinner, Strong, Toggle, Box, Code, Link, DynamicTable, xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 import { addLoop, removeLoop } from './demoloops.js';
@@ -252,6 +252,7 @@ function AppliedRow({ r, hit }) {
           <Text><Strong>Approved changes</Strong></Text>
           <Text>{when(r.at)}</Text>
           {r.ok ? <Lozenge appearance="success">all applied</Lozenge> : <Lozenge appearance="moved">{`${done} of ${(r.applied || []).length} applied`}</Lozenge>}
+          {r.via === 'chat' ? <Lozenge>approved in the AI chat</Lozenge> : null}
         </Inline>
         {(r.applied || []).map((a) => <Text key={a.id}>{a.key || '?'}: {KIND[a.kind] || 'change'} {a.ok ? 'applied, as you' : a.unsure ? 'not confirmed (check the work item)' : 'not applied'}</Text>)}
         <Text size="small">Receipt <Code>{r.id}</Code></Text>
@@ -371,6 +372,46 @@ function ProposalRow({ p, busy, act }) {
   );
 }
 
+// Off by default. Distill cannot see whether the AI app really asked, so turning it on says so and shows the one
+// setting that makes Claude ask every time.
+function ChatSwitch() {
+  const [s, setS] = useState(null);
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  useEffect(() => { invoke('chatSetting').then(setS).catch(() => setS({ on: false })); }, []);
+  const save = async (on) => {
+    setBusy(true); setError(null);
+    try { const r = await invoke('setChatSetting', { on }); setS(r); if (r.error || r.on !== on) setError('That could not be saved. Try again.'); }
+    catch { setError('That could not be saved. Try again.'); }
+    setAsking(false); setBusy(false);
+  };
+  if (!s) return null;
+  return (
+    <Stack space="space.100">
+      <Inline space="space.100" alignBlock="center">
+        <Toggle id="chat-approve" isChecked={s.on} isDisabled={busy} onChange={() => (s.on ? save(false) : setAsking(!asking))} />
+        <Label labelFor="chat-approve">Also let me approve inside my AI chat</Label>
+      </Inline>
+      {s.on ? <Text>{`On until ${when(s.until)}. When you tell your AI to apply a suggestion, it can, one change at a time, as you. Each one leaves a receipt.`}</Text> : null}
+      {asking && !s.on ? (
+        <SectionMessage appearance="warning" title="Make sure your AI asks you every time">
+          <Stack space="space.100">
+            <Text>With this on, your AI app shows the question, not Distill, and Distill cannot check that it did. Some settings skip the question, and then your AI could apply its own suggestion.</Text>
+            <Text><Strong>In Claude:</Strong> open your connectors, choose Distill, then Permissions, and set "Apply one change to Jira" to <Strong>Always ask</Strong>. If your AI app has no setting like this, keep approving here.</Text>
+            <Text>It turns itself off after 30 days. You can turn it off any time.</Text>
+            <Inline space="space.100">
+              <Button appearance="primary" onClick={() => save(true)} isDisabled={busy}>My AI always asks: turn on</Button>
+              <Button onClick={() => setAsking(false)} isDisabled={busy}>Cancel</Button>
+            </Inline>
+          </Stack>
+        </SectionMessage>
+      ) : null}
+      {error ? <SectionMessage appearance="error" title="Not changed"><Text>{error}</Text></SectionMessage> : null}
+    </Stack>
+  );
+}
+
 function Approvals({ onChange, onActed, refreshKey }) {
   const [rows, setRows] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -387,9 +428,10 @@ function Approvals({ onChange, onActed, refreshKey }) {
   const ids = ready.map((p) => p.id);
   return (
     <Stack space="space.200">
-      <Intro text="AI can only suggest changes. Nothing in Jira changes until you approve it here, and then it is made as you."
+      <Intro text="AI can only suggest changes. Nothing in Jira changes until you approve it, and then it is made as you."
         more="Suggestions come from your AI assistant, the Rovo agent or Try it. Each approved change is made as you, so Jira's own permissions apply, and each approval leaves a receipt. Suggestions expire after 24 hours." />
       <Inline><Button onClick={load}>Refresh</Button></Inline>
+      <ChatSwitch />
       {done ? (done.error ? <SectionMessage appearance="error" title="Something went wrong"><Text>{done.error}</Text></SectionMessage>
         : done.what === 'reject' ? <SectionMessage appearance="information" title={`${plural(done.rejected || 0, 'suggestion', 'suggestions')} ${done.dismiss ? 'dismissed' : 'rejected'}`}><Text>Nothing in Jira changed.{done.busy ? ` ${plural(done.busy, 'change was', 'changes were')} being approved at that moment and ${done.busy === 1 ? 'was' : 'were'} left alone.` : ''}{done.failed ? ` ${plural(done.failed, 'change', 'changes')} could not be rejected just now (storage problem); try again.` : ''}</Text></SectionMessage>
         : (

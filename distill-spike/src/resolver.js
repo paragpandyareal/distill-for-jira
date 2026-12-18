@@ -6,6 +6,7 @@ import { SAMPLES, questionTitle } from './samples.js';
 
 const FIRST_TITLE = SAMPLES.find((s) => s.id === 'stale').title;
 import { approve, reject, listPending } from './apply.js';
+import { chatOn, setChat } from './chatsetting.js';
 import { demoState, demoStart, demoMore, demoPreview, demoRemove, demoForget } from './seed.js';
 import { listProjects, startProject } from './start.js';
 
@@ -46,6 +47,10 @@ resolver.define('rerun', async ({ payload, context }) => rerun(await forgeStore(
 resolver.define('proposals', async ({ context }) => listPending(await forgeStore(), context?.accountId, asUser));
 resolver.define('approve', async ({ payload, context }) => approve(await forgeStore(), context?.accountId, payload?.ids, asUser, payload?.seen));
 resolver.define('reject', async ({ payload, context }) => reject(await forgeStore(), context?.accountId, payload?.ids));
+
+// The person's own "approve in the AI chat" switch. The page is the only way to turn it on.
+resolver.define('chatSetting', async ({ context }) => chatOn(await forgeStore(), context?.accountId));
+resolver.define('setChatSetting', async ({ payload, context }) => setChat(await forgeStore(), context?.accountId, payload?.on === true));
 
 // A2 "Demo data": add 60 demo tickets to a project, or remove them. As the person, from the page only (src/seed.js).
 resolver.define('demoState', async ({ context }) => demoState(await forgeStore(), context?.accountId));

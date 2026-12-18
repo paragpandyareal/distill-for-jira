@@ -18,8 +18,8 @@ help and still ship with confidence.
 
 1. **Install** Distill on your Jira site with this link: [install Distill](https://developer.atlassian.com/console/install/fb53a48a-0efd-4e41-a3d2-151a40c59ccd?signature=AYABeLhafx12kspkEAhSFdLfBQIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB8clgelqKVDvMJaQlueLR7wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDF0evTm%2FEhuL%2BULIYgIBEIA7CKllWYkP8uNXWTsfPIJzJ%2FrYS83siECDbR8zZ%2FbSF%2B4iNzuUdJyFHMGGpsgItnNf6suepyVB9cMll7EAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEg1hWVHQnUQC7MiHftIYmVAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM4WgruSaLR0ovbVvIAgEQgDv986J7epQSJPLSzW9EfZvXYwqQEo1FgPWGa8OyzkSPHaU7k6cIZjK7lIZEiT6Er3SwChH8XKUS53ocKQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAXT%2Bp%2B5dYFP47E9kWM70t7sAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzofaU38TD%2FUzjj%2BSkCARCAO8AsC0stkFjKzgZQyvHVFGSeLrDb5ijOjV6MSKycJr4NpQPPH%2FTTiLL8p%2BV3CCFDKNzCK98IEfu1uGHFAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAGrka7ozfACy1WtYYBHFND%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLrlMeNnpbqZsPY%2FA8UgYX8wjW8SHNfX9GpkwepJHC6oDrKIdmN%2FTZkcibDFTWt2kQOY9dsvaekUEVqhvadN%2BJWZ%2Bk%3D&product=jira) (you must be an admin of the site; a free Atlassian developer site works). The install takes about 2 minutes: wait
    for "Installation successful". Why it asks to write to Jira: only
-   for changes **you** approve on the **Approvals** tab, and for the practice data button. An AI or a script can only
-   suggest; it can never write.
+   for changes **you** approve, and for the practice data button. By default an AI can only suggest, and you approve in
+   Jira.
 2. In Jira, open **Apps > Distill** (Apps is in the left sidebar). If your site has work items, the first screen
    already shows a real answer: the work in progress that is overdue or has waited longest, in whichever project was
    updated most recently. To use practice data instead (or on an empty site), open the **Practice data** tab, pick a
@@ -53,7 +53,7 @@ help and still ship with confidence.
 | Runs as you, never as the app | What stayed private: "Ran as you, never as the app". Distill has no fallback to the app's own access (it refuses to run if it cannot read as you) |
 | Raw work items stay inside Atlassian; only what the script returns comes out | What stayed private: KB read inside Atlassian vs the size of the answer |
 | Profile fields (email address, avatar, time zone, locale) removed before the instructions run; email addresses in work item text hidden on the way out | What stayed private: profile fields removed; a line appears when an email address was hidden (optional; the practice data has none: type a word and right after it an address like a@example.com into a work item description, wait a minute for Jira's search to catch up, then run "Which work items mention a word, and where?" for that word) |
-| AI can only suggest, you decide | Approvals tab (step 5) |
+| AI can only suggest, you decide | Approvals tab (step 5). Optional and off by default: the switch there that lets you approve inside your AI chat instead |
 | Answers can be checked later | Receipts tab, Re-run now |
 | Mistakes are not reported as "0" | Step 4 above |
 | A person with less access gets less | Our permission test with a second user: passed ([docs/evidence/PERM-REPORT.md](docs/evidence/PERM-REPORT.md)) |

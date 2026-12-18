@@ -40,7 +40,8 @@ came back to the AI instead of 27,778.
    of just answering zero.
 2. **Profile fields removed, and the AI can only suggest.** Email address, avatar, time zone and locale are removed
    before the script runs, and any email address typed in work item text is hidden on the way out. Changes wait on the
-   **Approvals** tab until you approve them.
+   **Approvals** tab in Jira until you approve them. (Prefer to stay in your AI chat? You can
+   [switch that on](#approving-inside-your-ai-chat-optional). It is off by default.)
 3. **Every question you run leaves a receipt** (from Try it, your AI or the Rovo agent) that you can re-run later.
    The one exception is the answer the page shows by itself when it first opens.
 
@@ -80,6 +81,20 @@ The [guide for judges](JUDGE-GUIDE.md) walks through every step and what to look
 
 Give your agent [SKILL.md](SKILL.md) (Apache-2.0) so it knows when and how to use Distill.
 
+### Approving inside your AI chat (optional)
+
+Approving in Jira is the default, because there Distill knows it was you who clicked. If you would rather not leave the
+chat, open **Approvals** in Jira and switch on **Also let me approve inside my AI chat**. Then, when you tell your AI to
+apply a suggestion, your AI app shows the exact change and you press allow or decline.
+
+Two things to know first:
+
+- Your AI app shows that question, not Distill, and Distill cannot check that it did. In Claude, open your connectors,
+  choose Distill, then Permissions, and set **Apply one change to Jira** to **Always ask**. Without that, Claude's Auto
+  mode can apply a suggestion without asking you (we saw it happen in our own test).
+- Only you can switch it on, only on the Distill page, and it turns itself off after 30 days. Each change is still
+  made as you, one at a time, and leaves a receipt marked "approved in the AI chat".
+
 ### In Rovo, Atlassian's own AI
 
 Open **Rovo chat**, choose the **Distill** agent and try *"Which projects can I use?"*, *"What work in progress is
@@ -106,7 +121,7 @@ flowchart LR
 ```
 
 - The script can only read, only through an allow-list of Jira routes, with a time, memory and call limit, and no
-  network of its own. It cannot write: a suggestion is saved for you to approve.
+  network of its own. The script cannot write: a suggestion is saved for you to approve.
 - Every Jira call uses `api.asUser()`. If Distill cannot read as you, it refuses to run.
 - More detail: [docs/threat-model.md](docs/threat-model.md).
 
@@ -114,15 +129,15 @@ flowchart LR
 
 | Forge part | What it is for |
 |---|---|
-| `rovo:mcp` | The MCP server: tools `distill-run` (run a script) and `distill-docs` (the script reference) |
+| `rovo:mcp` | The MCP server: tools `distill-run` (run a script), `distill-docs` (the script reference) and `distill-approve` (apply one suggestion, only if you switched on approving in the chat) |
 | `rovo:agent` + `action` | The Distill agent in Rovo and its seven ready-made questions |
 | `jira:globalPage` (UI Kit) | The Distill page: Try it, Approvals, Receipts, Connect your AI, Practice data |
-| Forge storage (key-value) | Receipts and suggestions |
+| Forge storage (key-value) | Receipts, suggestions and your chat-approval switch |
 
 | Permission | Why |
 |---|---|
 | `read:jira-work`, `read:jira-user` | Read work items and names, as you |
-| `storage:app` | Keep receipts and suggestions |
+| `storage:app` | Keep receipts, suggestions and your chat-approval switch |
 | `write:jira-work` | Only for changes **you** approve, and the practice data button. A script can never write |
 
 ## How is this different from Code Mode?

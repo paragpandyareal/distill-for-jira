@@ -1,5 +1,5 @@
 // v3.3 Approved writes, part 2: APPLY. The ONLY file that writes to Jira. It is loaded by the page's resolver
-// (resolver.js) and never by index.js, so no script (from the AI or from Try it) can reach it. A regression test
+// (resolver.js) and by chatapprove.js (one change at a time, only if the person switched it on), never by index.js, so no script (from the AI or from Try it) can reach it. A regression test
 // checks that.
 // Each approved proposal is applied AS THE PERSON who approved it (asUser), after re-reading the issue as them, so
 // Jira's own permissions decide.
@@ -79,7 +79,7 @@ async function applyOne(p, request, seen, job) {
 
 // ids: the proposals the person approved; seen: { [id]: { status, assigneeId } } as the page showed them.
 // accountId comes from Forge's context, never from the page. budgetMs and startMinMs are for tests.
-export async function approve(store, accountId, ids, request, seen = {}, budgetMs = APPLY_BUDGET_MS, startMinMs = START_MIN_MS) {
+export async function approve(store, accountId, ids, request, seen = {}, budgetMs = APPLY_BUDGET_MS, startMinMs = START_MIN_MS, via = undefined) {
   if (!isAccount(accountId)) return { applied: 0, total: 0, results: [], error: 'No signed-in person.' };
   const started = Date.now(), left = () => budgetMs - (Date.now() - started);
   const all = [...new Set([].concat(ids || []).map(String))];
@@ -126,7 +126,7 @@ export async function approve(store, accountId, ids, request, seen = {}, budgetM
   const tried = results.filter((r) => r.key && !r.waiting);
   if (tried.length) {
     try {
-      receipt = await receiptsFor(store).save(accountId, { v: 2, id: newId(), at: new Date().toISOString(), source: 'apply', code: null, ok: applied === tried.length && tried.length === results.length,
+      receipt = await receiptsFor(store).save(accountId, { v: 2, id: newId(), at: new Date().toISOString(), source: 'apply', ...(via === 'chat' ? { via } : {}), code: null, ok: applied === tried.length && tried.length === results.length,
         applied: tried.map(({ id, key, kind, ok, unsure }) => ({ id, key, kind: kind ?? null, ok, ...(unsure ? { unsure: true } : {}) })), stats: {} });
     } catch { /* the changes are made; a missing receipt must not hide that */ }
   }

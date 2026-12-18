@@ -4,6 +4,7 @@ import { SDK_DOCS, PRELUDE, adfText, RESULT_LIMIT_MAX } from './docs.js';
 import { checkPath, dietResponse, redactValue, redactText, guardValue, guardText } from './policy.js';
 import { clauseValues, clauseFields, JQL_ONLY, zeroWarning } from './zerocheck.js';
 import { receiptsFor, buildReceipt, newId, forgeStore } from './receipts.js';
+import { chatOn } from './chatsetting.js';
 import { proposalsFor, cleanText, cleanName, summaryOf, KEY, MAX_PER_RUN, COMMENT_MAX } from './proposals.js';
 
 const RUN_MS = 20000; // the sandbox's time limit per run (sandbox.js default); the host stops Jira work at the same point
@@ -421,8 +422,10 @@ export async function runDistill(payload, request, testLimits = {}, meta = {}) {
           response.proposals = { saved: null, checked: lines, note: 'Saving the changes took too long, so they may or may not be waiting. Nothing in Jira has changed. Ask the person to check Apps > Distill > Approvals before proposing again.' };
         } else {
           proposalIds = res.saved.map((s) => s.id);
-          response.proposals = { saved: res.saved.length, items: res.saved.map((s) => ({ id: s.id, summary: say(s.summary) })),
-            note: (res.saved.length ? `Nothing in Jira has changed yet. The person must approve ${res.saved.length === 1 ? 'this change' : 'these changes'} in Jira: Apps > Distill > Approvals (within 24 h).` : 'Nothing in Jira has changed and no change is waiting.')
+          // Approving in the chat is offered only to a person who switched it on (off by default, off if unsure).
+          const chat = meta.source === 'ai' && res.saved.length > 0 && (await Promise.race([chatOn(meta.store, meta.accountId), new Promise((r) => { setTimeout(() => r({ on: false }), 1000).unref?.(); })])).on;
+          response.proposals = { saved: res.saved.length, items: res.saved.map((s) => ({ id: s.id, summary: say(s.summary), ...(chat ? { change: say(s.change) } : {}) })),
+            note: (res.saved.length ? `Nothing in Jira has changed yet. The person must approve ${res.saved.length === 1 ? 'this change' : 'these changes'} in Jira: Apps > Distill > Approvals (within 24 h).${chat ? ' Or here in the chat: only if the person says so, call distill-approve once per change, with its id, work item key and change copied exactly.' : ''}` : 'Nothing in Jira has changed and no change is waiting.')
               + (res.notSaved ? ` ${res.notSaved} more could not be saved: this person already has 100 changes waiting.` : '')
               + (res.failed ? ` ${res.failed} could not be saved (storage problem); propose ${res.failed === 1 ? 'it' : 'them'} again.` : '') };
         }

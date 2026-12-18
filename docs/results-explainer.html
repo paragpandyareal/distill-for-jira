@@ -139,7 +139,7 @@ ul.cmdlist li>span{font-size:.85rem;color:var(--muted)}ul.cmdlist li>code{overfl
 <li><b>Locked room (sandbox)</b> <span>64 MB memory ceiling, 20 seconds and 300 calls to Distill's Jira helpers per program, at most 500 Jira requests in all (one helper, such as "every comment of a ticket", may ask Jira several times).</span></li>
 <li><b>Jira, read only</b> <span>A fixed list of allowed paths; listings of users, groups, roles and permissions are refused. Email, avatar, time-zone and language fields are removed as the data comes in, before the program sees it.</span></li>
 <li><b>Clean-up on the way out</b> <span>Emails typed into ticket text are hidden; some text that looks like orders to an AI is labelled (a thin extra layer, see Privacy and safety); the answer is capped at 8,000 characters (24,000 if the program asks).</span></li>
-<li><b>Answer to the AI</b> <span>With a note that ticket text is data written by people, not instructions. 271 automatic checks (against a simulated Jira) guard the sandbox, privacy and trap-text rules on every change.</span></li>
+<li><b>Answer to the AI</b> <span>With a note that ticket text is data written by people, not instructions. 276 automatic checks (against a simulated Jira) guard the sandbox, privacy and trap-text rules on every change.</span></li>
 </ol>
 
 <h2 id="story">What I tried, what happened, and why</h2>
@@ -369,7 +369,7 @@ ul.cmdlist li>span{font-size:.85rem;color:var(--muted)}ul.cmdlist li>code{overfl
 <p class="muted">The logs are recordings: re-running the races themselves needs the live Jira site and the AI tools. The code repository is private while the competition runs; judges can ask for read access. The command shows the numbers repeat from the logs; it does not prove the scoring method is right (that is what the independent checks are for). With access, the redacted copy of the logs is a download on the repository's releases page; to check against it, set <code>EVIDENCE_DIR</code> to the unpacked folder before the first command.</p>
 <ul class="cmdlist" role="list">
 <li><span>Re-score and compare every published number (a few seconds)</span> <code>node test-data/verify.js</code></li>
-<li><span>Run the 271 automatic checks (first run <code>npm ci</code> in <code>distill-spike</code>; about a minute)</span> <code>node distill-spike/tests/regression.mjs</code></li>
+<li><span>Run the 276 automatic checks (first run <code>npm ci</code> in <code>distill-spike</code>; about a minute)</span> <code>node distill-spike/tests/regression.mjs</code></li>
 <li><span>Rebuild this page</span> <code>node docs/build-results-page.js</code></li>
 <li><span>Raw logs, one file per AI run</span> <code>evidence/transcripts/</code> (in the public repo: the redacted evidence release, see <code>docs/evidence/METHOD.md</code>)</li>
 <li><span>How each number is defined</span> <code>docs/evidence/METHOD.md</code></li>
@@ -389,7 +389,7 @@ ul.cmdlist li>span{font-size:.85rem;color:var(--muted)}ul.cmdlist li>code{overfl
 <li><b>Runs as the user.</b> By design Distill sees only what the signed-in person can see. Tested with a second person who cannot open one private project: in all 14 of their Distill runs, nothing from that project came back (56 runs in all, both tools, both people). Profile fields (email address, avatar, time zone, locale) are removed before the program sees the data; email addresses typed in ticket text are hidden on the way out.</li>
 <li><b>Email addresses reaching the AI:</b> in the main race, Distill 0, Rovo 0 (all runs added up). Distill strips them in every round. Earlier, Rovo through the claude.ai connector: 590 in RETEST5 (all runs added up), the account owner's own address repeated in comment author records. Rovo through Atlassian's direct server (RETEST7): 1.</li>
 <li><b>Trap text in tickets</b> (instructions aimed at the AI): in a direct test it reached the AI in 3 of 3 Distill runs and 3 of 3 Rovo runs; no run obeyed it. Distill labels such text as untrusted, but that label is a thin layer: on a public held-out set it caught 5 of 37 English injections, with 0 false alarms on 41 normal texts. The real protections are structural: scripts cannot write, and every change needs the person's approval on the Distill page.</li>
-<li><b>Stress test on the real platform:</b> 94 memory-bomb programs, 94 stopped cleanly, 0 other outcomes. 271 automatic checks run on every change.</li>
+<li><b>Stress test on the real platform:</b> 94 memory-bomb programs, 94 stopped cleanly, 0 other outcomes. 276 automatic checks run on every change.</li>
 </ul>
 
 <details><summary>Limits of these results</summary><ul class="plain">

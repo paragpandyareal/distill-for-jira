@@ -1,6 +1,10 @@
-# Next: Teamwork Graph through the same pipe
+# Next: beyond Jira, through the same pipe
 
 **Not in this submission.** This page says what comes next and why it fits, so nobody mistakes it for a feature.
+
+The same idea can extend to Confluence ("which specs are out of date?"), Jira Service Management ("which incidents have
+no owner?") and Bitbucket ("which pull requests have waited longest?"). Each needs its own read-only permissions,
+allow-list, privacy rules and tests. Teamwork Graph, below, is the step that joins them.
 
 ## The idea
 

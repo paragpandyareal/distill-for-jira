@@ -5,7 +5,31 @@ modules:
       tools:
         - distill-run
         - distill-docs
+        - distill-approve
   action:
+    - key: distill-approve
+      name: Apply one change to Jira
+      function: chat-approve
+      actionVerb: UPDATE
+      description: >
+        CHANGES JIRA. Applies ONE suggestion from distill-run, only when the person says so and switched this on in Distill.
+        Copy the inputs exactly from the distill-run reply.
+      inputs:
+        workItem:
+          title: Work item
+          type: string
+          required: true
+          description: The work item key, for example CHK-12.
+        change:
+          title: Change
+          type: string
+          required: true
+          description: The exact change text.
+        id:
+          title: Suggestion id
+          type: string
+          required: true
+          description: The suggestion id from the distill-run reply.
     - key: distill-run
       name: Execute script
       function: execute
@@ -176,6 +200,8 @@ modules:
       handler: index.execute
     - key: docs
       handler: index.docs
+    - key: chat-approve
+      handler: chatapprove.handler
     - key: agent-whoami
       handler: agent.agentWhoami
     - key: agent-overdue

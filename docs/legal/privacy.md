@@ -1,6 +1,6 @@
 # Distill privacy policy
 
-Last updated: 7 December 2026
+Last updated: 19 December 2026
 
 Distill is an Atlassian Forge app made as an entry to the Atlassian Codegeist 2026 hackathon. It is provided by an
 individual developer ("we", "us"), not by a company, and not by Atlassian. This policy explains what Distill does with
@@ -27,6 +27,7 @@ visible only to you through the Distill page:
 |---|---|---|
 | Receipt of each question | The instructions that ran, when, where they came from, a fingerprint of the answer, its size, and counts (data read, fields removed). No Jira content. | 30 days |
 | Suggested change | The work item key, the kind of change, and for a comment its text (emails hidden) | Up to 24 hours, or until you approve or reject it |
+| Chat approval switch | Whether you switched on approving inside your AI chat, and when | Up to 30 days, or until you switch it off |
 | Practice data record | Which practice work items Distill created for you, so they can be removed | Until you remove them |
 
 Your Atlassian account id is personal data; it is used only as the key of your own records. Forge platform logs kept by

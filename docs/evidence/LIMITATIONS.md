@@ -155,6 +155,11 @@ roles, watchers, voters, permissions) are refused too.
   person approves on the Distill page and the change is made as them. Limits: a person who approves a bad suggestion
   has made that change (Distill shows exactly what will happen first); suggestions expire after 24 h and at most 100
   wait per person; the comment text is cleaned (emails hidden, AI-like orders marked) but not judged for tone.
+- **Approving in the AI chat (built 19 Dec, off by default).** The AI app shows the question, not Distill, and Distill
+  cannot check that it did. Live test in claude.ai, one run each: Auto mode with the normal "Needs approval" setting
+  applied the change with no question; "Always ask" showed the exact change, Allow once applied it and Decline wrote
+  nothing. Not tested in other AI apps. The extra tool adds a little text to what every connected AI loads; the token
+  race was run before it existed.
 - **Receipts.** Kept 30 days, newest 100 shown on the page; they keep no Jira content, so an old answer can only be
   seen again by re-running it, which shows today's data and today's permissions, not the old answer.
 - **The answer shown when the page opens** leaves no receipt (7 Dec), so it is not counted in "Your last 30 days".
