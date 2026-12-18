@@ -1,0 +1,236 @@
+// Scores RETEST5, the fair re-race of all 13 questions (both racers with an equal guide), from the racers' own
+// print-mode transcripts. Nothing is typed in by hand. Rule fixed before the runs (JOURNAL 27 Nov 17:30):
+// correctness first (a side with fewer correct runs is worse on that question), then median total tokens, level if
+// within 10%. Net new and cost-weighted are extra lines only.
+// Usage: node score-retest5.js <folder with the RETEST5 transcripts>  -> retest5-results.json, docs/evidence/RETEST5-REPORT.md
+const fs = require('fs');
+const path = require('path');
+const { measureFile, PRICE } = require('./score-race.js');
+const dir = process.argv[2];
+const ROUND = Number(process.argv[3] || 5); // 5: fair re-race; 6: same, with a batched first-message example in both guides
+const GUIDES = { 5: ['SKILL-retest5.md', 'rovo-guide-retest2.md'], 6: ['SKILL-retest6.md', 'rovo-guide-retest6.md'], 7: ['SKILL-retest7.md', 'rovo-guide-retest7.md'], 8: ['SKILL-retest8.md', 'rovo-guide-retest8.md'], 9: ['SKILL-retest8.md', 'rovo-guide-retest9.md'], 10: ['SKILL-retest8.md', 'rovo-guide-retest9.md'] }[ROUND];
+const PREV = ROUND === 8 ? 6 : ROUND - 1; // round 8 is compared with RETEST6 (same guides); RETEST7 is a different scenario
+const TAG = /\[RETEST(\d+) (\w+) (rovo|distill) #(\d+)\]/;
+const rows = fs.readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => measureFile(dir, f, TAG)).filter((r) => r && r.round === ROUND)
+  .sort((a, b) => a.task.localeCompare(b.task, 'en', { numeric: true }) || a.side.localeCompare(b.side) || a.run - b.run);
+fs.writeFileSync(path.join(__dirname, `retest${ROUND}-results.json`), JSON.stringify(rows, null, 2));
+const race = JSON.parse(fs.readFileSync(path.join(__dirname, 'race-results.json'), 'utf8')).filter((r) => r.round === 2);
+const MULTI = ['T3', 'T4', 'T6', 'T7', 'T10', 'T11', 'T12'];
+const SIMPLE = ['T1', 'T2', 'T5', 'T8', 'T9', 'S2'];
+// Same names as test-data/analyze-race.js (that file runs when required, so they are repeated here).
+const NAMES = { T1: 'Single ticket lookup', T2: 'Open Highest bugs', T3: 'Open work per team and status', T4: 'Open bugs with no fix PR (desc + comments)',
+  T5: 'Overdue work with days late', T6: 'Epic progress', T7: 'Work blocked by open work', T8: 'Unassigned high security issues',
+  T9: 'Workload by priority', T10: 'Text search incl. comments', T11: 'In Progress with zero comments', T12: 'Project totals', S2: 'Facts from a long meeting ticket' };
+const TIE = 10;
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+const pct = (d, r) => (r ? Math.round(100 * (1 - d / r)) : 0);
+const pct1 = (d, r) => (r ? Math.round(1000 * (1 - d / r)) / 10 : 0);
+const fmt = (n) => (n === null || n === undefined ? 'n/a' : n.toLocaleString('en-US'));
+const diff = (d, r, f = pct) => { const s = f(d, r); return s >= 0 ? `${s}% fewer` : `${-s}% more`; };
+const xs = (t, side) => rows.filter((r) => r.task === t && r.side === side);
+const med = (t, side, k) => { const v = xs(t, side).map((r) => r[k]); return !v.length || v.some((n) => n === null) ? null : median(v); };
+const tasks = [...MULTI, ...SIMPLE].filter((t) => rows.some((r) => r.task === t));
+
+const per = {};
+for (const t of tasks) {
+  const cD = xs(t, 'distill').filter((r) => r.correct).length, cR = xs(t, 'rovo').filter((r) => r.correct).length;
+  const d = med(t, 'distill', 'totalTokens'), r = med(t, 'rovo', 'totalTokens'), s = pct(d, r);
+  const verdict = !xs(t, 'distill').length || !xs(t, 'rovo').length ? 'not run' : cD < cR ? 'Distill worse (fewer correct)' : cD > cR ? 'Distill better (more correct)'
+    : Math.abs(s) <= TIE ? 'level' : s > 0 ? 'Distill fewer tokens' : 'Distill more tokens';
+  // Exact verdict strings (cold review: a regex on "fewer" also matched "Distill worse (fewer correct)").
+  const good = { 'not run': 'none', 'Distill better (more correct)': 'better', 'Distill fewer tokens': 'better', level: 'level',
+    'Distill worse (fewer correct)': 'worse', 'Distill more tokens': 'worse' }[verdict];
+  per[t] = { cD, cR, n: xs(t, 'distill').length, nR: xs(t, 'rovo').length, d, r, s, verdict, good };
+}
+const count = (ts, g) => ts.filter((t) => per[t] && per[t].good === g).length;
+const p = PRICE['claude-haiku-5-5'];
+const sum = (side, ts, k) => ts.reduce((a, t) => a + (med(t, side, k) || 0), 0);
+
+const gD = fs.readFileSync(path.join(__dirname, 'guides', GUIDES[0]), 'utf8').replace(/\r\n/g, '\n').trim().length;
+const gR = fs.readFileSync(path.join(__dirname, 'guides', GUIDES[1]), 'utf8').replace(/\r\n/g, '\n').trim().length;
+const runsText = [...new Set(tasks.map((t) => per[t].n))].length > 1
+  ? tasks.map((t) => `${t}: ${per[t].n}`).filter((s, k, a) => !/: 3$/.test(s)).join(', ') + ' runs a side; every other question 3' : `${per[tasks[0]].n}`;
+let md;
+if (ROUND === 7) {
+  md = `# All 13 questions with BOTH tools always loaded, RETEST7 (generated by test-data/score-retest5.js from retest7-results.json)\n\n`;
+  md += `Why: in RETEST5 and RETEST6 both tools were loaded on demand, so the AI first spends a turn loading a tool, and whether it loads and calls in one turn `
+     + `decided T1. Claude Code documents a per-server switch, "alwaysLoad": true (code.claude.com/docs/en/mcp.md, "Exempt a server from deferral"), that removes `
+     + `the loading step. Here BOTH sides get it: Distill's server, and Rovo added as a direct server with Atlassian's documented address (https://mcp.atlassian.com/v2/mcp; `
+     + `same tool names as the claude.ai connector). Both guides are RETEST6's with the "Save a turn" section removed (it is about the loading step), and both `
+     + `prompts' "load them with ToolSearch" text is replaced the same way. Distill: test-data/guides/SKILL-retest7.md (${fmt(gD)} characters). `
+     + `Rovo: test-data/guides/rovo-guide-retest7.md (${fmt(gR)} characters).\n\n`;
+  const al = JSON.parse(fs.readFileSync(path.join(__dirname, 'always-load-cost.json'), 'utf8'));
+  md += `What always-loading costs (test-data/score-always-load.js, from ${al.runs.length} saved "say hi" sessions): a conversation that never touches Jira starts `
+     + `${fmt(al.distillExtra)} tokens bigger with Distill always loaded and ${fmt(al.rovoExtra)} tokens bigger with Rovo always loaded (normal: ${fmt(al.plainMedian)}), and that is re-read every turn. So this is a choice each user makes; it is not either product's default.\n\n`;
+  md += `How it was run: as RETEST5 and RETEST6 (claude -p print mode, Claude Haiku, test-data/run-retest5.js with TAG=RETEST7 and ALWAYS_LOAD_BOTH=1), ${runsText} runs a side. Prompts in test-data/retest7-prompts/.\n\n`;
+} else if (ROUND === 8) {
+  md = `# All 13 questions after the Rovo-side sceptic's fixes, RETEST8, THE MAIN RESULT (generated by test-data/score-retest5.js from retest8-results.json)\n\n`;
+  md += `Why: a reviewer told to side with Rovo found two real problems in RETEST5 to RETEST7. (1) The race rule "Do not use Bash, files" switched off Claude Code's own fallback `
+     + `for an oversized tool result (it saves the result to a file and suggests filtering it), which mostly hit Rovo. (2) Distill's docs example was close to the T4 solution, and `
+     + `Rovo's RETEST5 guide lacked the epic and link hints Distill's tool description has. Fixes, all decided and written in JOURNAL.md before any run: Distill v2.17.0 with an unrelated `
+     + `docs example; both guides are RETEST6's (same hints, same load-and-call example) plus one identical paragraph on oversized results, and Rovo's corrected for the direct server; `
+     + `both sides may read or filter a saved result file (Read, Grep, Glob, Bash for node only); Rovo through Atlassian's direct server (rovo-direct), loaded on demand like Distill, `
+     + `because the claude.ai connector used in RETEST5 and RETEST6 was no longer connected. This round was declared the main result before it ran. Distill: test-data/guides/SKILL-retest8.md `
+     + `(${fmt(gD)} characters). Rovo: test-data/guides/rovo-guide-retest8.md (${fmt(gR)} characters).\n\n`;
+  md += `How it was run: claude -p print mode, Claude Haiku, test-data/run-retest5.js with TAG=RETEST8 FILE_TOOLS=1 ROVO_DIRECT=1, ${runsText} runs a side, both sides interleaved. Prompts in test-data/retest8-prompts/.\n\n`;
+} else if (ROUND === 9) {
+  md = `# All 13 questions after the last Rovo-side fairness fixes, RETEST9, THE MAIN RESULT (generated by test-data/score-retest5.js from retest9-results.json)\n\n`;
+  md += `Why: the final Rovo-side sceptic on RETEST8 found small tilts toward Distill. (1) Rovo's search cuts each comment body (500 characters in the default view, `
+     + `2,000 with view "evidence", marked bodyTruncated) and Rovo's guide did not say so, while Distill's guide says where its own text is cut. (2) Rovo's rules line said `
+     + `"load them with ToolSearch first", against its guide's advice to load and call in one message; Distill's line has no "first". (3) Rovo's prompt suggested its comments tool only on S2. RETEST9 fixes only these, on the Rovo side: `
+     + `the guide gains the comment-cut tip, the word "first" is dropped and the comments tool is suggested on every question. Everything else is RETEST8 (Distill guide, app v2.17.0, questions, harness). Decided and written in `
+     + `JOURNAL.md before any run, and declared the main result before it ran. Distill: test-data/guides/SKILL-retest8.md (${fmt(gD)} characters). `
+     + `Rovo: test-data/guides/rovo-guide-retest9.md (${fmt(gR)} characters).\n\n`;
+  md += `How it was run: claude -p print mode, Claude Haiku, test-data/run-retest5.js with TAG=RETEST9 FILE_TOOLS=1 ROVO_DIRECT=1 ROVO_NO_FIRST=1 ROVO_LOAD_COMMENTS=1, ${runsText} runs a side, both sides interleaved. Prompts in test-data/retest9-prompts/.\n\n`;
+} else if (ROUND === 10) {
+  md = `# Sonnet spot check, RETEST10 (a spot check, NOT a result; generated by test-data/score-retest5.js from retest10-results.json)\n\n`;
+  md += `Why: every earlier round used Claude Haiku only. This spot check asks whether the picture holds on a stronger model, on 3 of the 13 questions (T7 and T12 need many work items, T1 needs one), 3 runs a side. `
+     + `Same prompts, harness and guides as RETEST9 (Distill: test-data/guides/SKILL-retest8.md, ${fmt(gD)} characters; Rovo: test-data/guides/rovo-guide-retest9.md, ${fmt(gR)} characters). `
+     + `Two things differ from RETEST9: the model (Sonnet) and the live Distill app (v4.5.0 on 7 Dec, whose tool text added proposals and the 300-call limit after RETEST9 ran on v2.17.0). `
+     + `Decided and written in JOURNAL.md before any run. Read it as a spot check: 3 questions and 3 runs a side cannot carry a headline.\n\n`;
+  md += `How it was run: claude -p print mode, Claude Sonnet (MODEL=sonnet), test-data/run-retest5.js with TAG=RETEST10 FILE_TOOLS=1 ROVO_DIRECT=1 ROVO_NO_FIRST=1 ROVO_LOAD_COMMENTS=1, ${runsText} runs a side, both sides interleaved. Prompts in test-data/retest10-prompts/.\n\n`;
+} else if (ROUND === 6) {
+  md = `# All 13 questions with a batched first-message example in both guides, RETEST6 (generated by test-data/score-retest5.js from retest6-results.json)\n\n`;
+  md += `Why: in RETEST5 Distill lost only T1 (one ticket lookup), and only because its AI more often spent a separate turn loading the tool before calling it. `
+     + `Here BOTH guides get an example of a first message that loads the tool and calls it together, matched in place and wording but NOT fully in content: `
+     + `Rovo's loads two tools (getJiraIssue and searchJiraIssuesUsingJql) and says to use the given cloudId, Distill's loads one; and in the same change Rovo's guide `
+     + `got epic and link hints and a softer "one by one" rule (fixes an independent fairness reviewer asked for, all on Rovo's behalf, plus one matching links line `
+     + `for Distill; see JOURNAL.md). So any change against RETEST5 cannot be put down to the example alone. Distill: test-data/guides/SKILL-retest6.md (${fmt(gD)} characters). Rovo: test-data/guides/rovo-guide-retest6.md (${fmt(gR)} characters). `
+     + `All 13 questions were re-run so a regression on any other question, on either side, would show (see "Against RETEST5" below).\n\n`;
+  md += `How it was run: exactly as RETEST5 (claude -p print mode, Claude Haiku, run by test-data/run-retest5.js with TAG=RETEST6), ${runsText} runs a side. Prompts in test-data/retest6-prompts/.\n\n`;
+} else {
+md = `# Fair re-race of all 13 questions, RETEST5 (generated by test-data/score-retest5.js from retest5-results.json)\n\n`;
+md += `Why: the big wins in race round 2 came from a round where only Distill had a guide. Here BOTH racers get a how-to guide for their own tools, `
+   + `on Distill v2.16, for every question. Distill: SKILL.md as saved in test-data/guides/SKILL-retest5.md (${fmt(gD)} characters). Rovo: test-data/guides/rovo-guide-retest2.md `
+   + `(${fmt(gR)} characters; ${gD > gR ? `Distill's guide is ${pct(gR, gD)}% longer, which costs Distill tokens on every turn` : 'Rovo\'s guide is longer'}). `
+   + `The Rovo guide was written by Distill's author on 27 Nov for RETEST2, every tip checked on the live site, and a separate reviewer checked it for `
+   + `fairness and for leaked answers before any run. It has not been tuned on these questions since.\n\n`;
+md += `How it was run: Claude Haiku racers, ${Math.max(...tasks.map((t) => per[t].n))} per side per question, each as its own Claude Code print-mode session (claude -p) `
+   + `started by test-data/run-retest5.js, 6 at a time with both sides interleaved, the same sign-in and settings for both sides, the user's own hooks off. `
+   + `Question wording is exactly race round 2's (prompts in test-data/retest5-prompts/). Print mode has a smaller fixed context than the earlier `
+   + `subagent races, the same for both sides, so totals here should be compared side by side, not with earlier rounds.\n\n`;
+}
+md += `Rule fixed before the runs: correctness first (a side with fewer correct runs is worse on that question, whatever the tokens); `
+   + `if both are equally correct, median total tokens, level if within ${TIE}%. Net new and cost-weighted tokens are extra lines that do not change the verdict.\n\n`;
+md += `Honest limits: ${Math.max(...tasks.map((t) => per[t].n))} runs per side is a small sample; the questions are the same ones Distill was tuned on `
+   + `(benchmark v3 adds held-out questions written before any v3 tuning); 169 tickets, not thousands; ${ROUND === 10 ? 'Sonnet, on 3 questions only' : 'Haiku only'}.\n\n`;
+
+md += `## Headline\n\n| Group | Questions | Distill better | Level | Distill worse | Correct runs, Distill | Correct runs, Rovo |\n|---|---|---|---|---|---|---|\n`;
+for (const [label, ts] of [['All', tasks], ['Multi-step (many tickets)', MULTI.filter((t) => per[t])], ['Simple (one or a few tickets)', SIMPLE.filter((t) => per[t])]]) {
+  const cd = ts.reduce((a, t) => a + per[t].cD, 0), cr = ts.reduce((a, t) => a + per[t].cR, 0), nd = ts.reduce((a, t) => a + per[t].n, 0), nr = ts.reduce((a, t) => a + per[t].nR, 0);
+  md += `| ${label} | ${ts.length} | ${count(ts, 'better')} | ${count(ts, 'level')} | ${count(ts, 'worse')} | ${cd}/${nd} | ${cr}/${nr} |\n`;
+}
+// How often the AI loaded the tool and called it in the same turn (a turn saved), per side, read from the transcripts.
+const batchedRun = (r) => {
+  const turns = new Map();
+  for (const line of fs.readFileSync(path.join(dir, r.file), 'utf8').split('\n')) {
+    let e; try { e = JSON.parse(line); } catch { continue; }
+    if (e.type !== 'assistant' || !e.message) continue;
+    const a = turns.get(e.message.id) || [];
+    for (const c of e.message.content || []) if (c.type === 'tool_use') a.push(c.name);
+    turns.set(e.message.id, a);
+  }
+  return [...turns.values()].some((a) => a.includes('ToolSearch') && a.some((n) => n !== 'ToolSearch'));
+};
+const bat = (side) => `${rows.filter((r) => r.side === side && batchedRun(r)).length} of ${rows.filter((r) => r.side === side).length}`;
+md += `\nRuns in which the AI loaded the tool and called it in the same turn (saves a whole turn): Distill ${bat('distill')}, Rovo ${bat('rovo')}.\n`;
+const nRuns = [...new Set(tasks.map((t) => per[t].n))].sort((a, b) => a - b);
+const runsWord = nRuns.length > 1 ? `${nRuns[0]} runs a side (${tasks.filter((t) => per[t].n !== nRuns[0]).map((t) => `${t}: ${per[t].n}`).join(', ')})` : `${nRuns[0]} runs a side`;
+md += `\nRead the counts above first. With ${runsWord}, one extra AI turn moves a run by at least the instructions it re-reads (median first-turn context here: ${fmt(median(rows.map((r) => r.baseContext)))} tokens), so single questions are noisy `
+   + `(see the ranges in the next table). Correctness: ${tasks.reduce((a, t) => a + per[t].cD, 0)} against ${tasks.reduce((a, t) => a + per[t].cR, 0)} correct runs is a gap of `
+   + `${Math.abs(tasks.reduce((a, t) => a + per[t].cD - per[t].cR, 0))} run(s): read it as "Distill no less correct", not as proof that it is more correct.\n`;
+md += `\nSecondary, sum of the per-question medians (dominated by the few questions where Rovo needs many calls):`;
+md += ` total tokens: Distill ${fmt(sum('distill', tasks, 'totalTokens'))}, Rovo ${fmt(sum('rovo', tasks, 'totalTokens'))} `
+   + `(${diff(sum('distill', tasks, 'totalTokens'), sum('rovo', tasks, 'totalTokens'))}). Multi-step only: ${diff(sum('distill', MULTI.filter((t) => per[t]), 'totalTokens'), sum('rovo', MULTI.filter((t) => per[t]), 'totalTokens'))}; `
+   + `simple only: ${diff(sum('distill', SIMPLE.filter((t) => per[t]), 'totalTokens'), sum('rovo', SIMPLE.filter((t) => per[t]), 'totalTokens'))}.\n`;
+if (ROUND > 5) {
+  const prev = JSON.parse(fs.readFileSync(path.join(__dirname, `retest${PREV}-results.json`), 'utf8'));
+  const psum = (side) => tasks.reduce((a, t) => a + median(prev.filter((r) => r.task === t && r.side === side).map((r) => r.totalTokens)), 0);
+  md += `In RETEST${PREV} the same sum was ${diff(psum('distill'), psum('rovo'))}${ROUND === 10 ? ` (Haiku). The model and the app version differ, so the two sums cannot be read as a change in Distill.\n` : ROUND === 9 ? `. Only the Rovo side changed, so a change on the Distill side is run-to-run variation (see "Against RETEST8" below).
+` : ROUND >= 7 ? `. The setups differ (see ${ROUND === 7 ? '"Where the simple-question lead comes from" and ' : ''}"Against RETEST6" below), so the two sums cannot be read as a change in Distill.\n`
+    : `, so Distill's overall lead ${pct(sum('distill', tasks, 'totalTokens'), sum('rovo', tasks, 'totalTokens')) < pct(psum('distill'), psum('rovo')) ? 'shrank' : 'grew'} this round.\n`}`;
+}
+if (ROUND === 7) {
+  // Cold-read check (28 Nov): on the simple questions both sides took the same turns, so the token gap may be just the
+  // weight of each side's always-loaded tool list. Say how much of the gap that explains, from the transcripts.
+  const baseOf = (side) => median(rows.filter((r) => r.side === side).map((r) => r.baseContext));
+  const bD = baseOf('distill'), bR = baseOf('rovo');
+  const same = SIMPLE.filter((t) => per[t] && med(t, 'distill', 'turns') === med(t, 'rovo', 'turns'));
+  const gap = same.reduce((a, t) => a + per[t].r - per[t].d, 0);
+  const weight = same.reduce((a, t) => a + (bR - bD) * med(t, 'distill', 'turns'), 0);
+  const cw = same.map((t) => { const d = med(t, 'distill', 'costUnits'), r = med(t, 'rovo', 'costUnits'); return d === null || r === null ? `${t} n/a` : `${t} ${diff(d, r, pct1)}`; });
+  md += `\n### Where the simple-question lead comes from\n\nOn ${same.length} of ${SIMPLE.filter((t) => per[t]).length} simple questions (${same.join(', ')}) both sides used the same number of turns. `
+     + `There the difference is mostly the weight of the tool lists, not less work: the first turn starts at ${fmt(bD)} tokens with Distill and ${fmt(bR)} with Rovo `
+     + `(${fmt(bR - bD)} more, Rovo's longer tool list), and that is re-read every turn. Turns times that weight is ${fmt(weight)} tokens, against a combined median gap of `
+     + `${fmt(gap)} on those questions (${gap ? Math.round(100 * weight / gap) : 0}% of it). Cost-weighted, where re-read (cached) text is cheap, those questions are close: ${cw.join('; ')}. `
+     + `So with both tools always loaded, Distill's simple-question lead is the lighter tool list. The multi-step lead also comes from fewer turns and less Jira data in the AI's context.\n`;
+  const al = JSON.parse(fs.readFileSync(path.join(__dirname, 'always-load-cost.json'), 'utf8')).rovoWriteToolsOff;
+  if (al && al.savedByTurningOffWrites) md += `\nThis race favours Rovo on tool-list weight: its racers had Rovo's 9 write tools switched off (so they could not change Jira), `
+     + `and switched-off tools are not shown to the AI. Measured in two "say hi" sessions, one with all tools and one with writes off (test-data/always-load-cost.json, rovoWriteToolsOff; 1 session each, but the all-tools count matched the two earlier all-tools sessions exactly), that makes Rovo's always-loaded `
+     + `list ${fmt(al.savedByTurningOffWrites)} tokens lighter than what a user who always-loads Rovo with all its tools would carry.\n`;
+}
+const oneRun = tasks.filter((t) => /more correct|fewer correct/.test(per[t].verdict) && Math.abs(per[t].cD - per[t].cR) === 1);
+if (oneRun.length) md += `\nCaution: the correctness verdicts on ${oneRun.join(', ')} rest on a single run out of ${per[oneRun[0]].n}.\n`;
+const split = tasks.flatMap((t) => ['distill', 'rovo'].filter((s) => xs(t, s).length % 2 === 0 && xs(t, s).length > 0).map((s) => {
+  const v = xs(t, s).map((r) => r.totalTokens).sort((a, b) => a - b);
+  return `${t} ${s}: runs ${v.map(fmt).join(', ')}`;
+}));
+if (split.length) md += `\nWith an even number of runs the median is the average of the middle two, which may not match any real run: ${split.join('; ')}.\n`;
+
+md += `\n## Per question (verdict on the rule fixed before the runs)\n\n| Q | Question | Group | Correct (D / R) | Median total, Distill | Median total, Rovo | Difference | Verdict | Range of total tokens, Distill / Rovo | Turns (D / R) | Email addresses in tool results, all runs added up (D / R) |\n|---|---|---|---|---|---|---|---|---|---|---|\n`;
+const rng = (t, side) => { const v = xs(t, side).map((r) => r.totalTokens); return `${fmt(Math.min(...v))} to ${fmt(Math.max(...v))}`; };
+for (const t of tasks) {
+  const x = per[t];
+  md += `| ${t} | ${NAMES[t] || t} | ${MULTI.includes(t) ? 'multi' : 'simple'} | ${x.cD}/${x.n} / ${x.cR}/${x.nR} | ${fmt(x.d)} | ${fmt(x.r)} | ${diff(x.d, x.r)} | **${x.verdict}** | `
+     + `${rng(t, 'distill')} / ${rng(t, 'rovo')} | ${med(t, 'distill', 'turns')} / ${med(t, 'rovo', 'turns')} | ${xs(t, 'distill').reduce((a, r) => a + r.emails, 0)} / ${xs(t, 'rovo').reduce((a, r) => a + r.emails, 0)} |\n`;
+}
+
+md += `\n## Extra lines (do not change the verdict)\n\nNet new tokens count each piece of new context once (ignores the cost of extra turns). Cost-weighted tokens weight each token by its Claude Haiku 5.5 price `
+   + `(fresh input ${p.input}, cache write ${p.cacheWrite5m}, cache read ${p.cacheRead}, output ${p.output}; source in test-data/score-race.js). Both are noisy at n=3. `
+   + `"n/a" means at least one run sent a prompt over 100,000 tokens, where Haiku charges a higher price; the script does not guess it (those are Rovo runs, so this hides some of Rovo's worst costs, not Distill's).\n\n`
+   + `| Q | Net new, Distill / Rovo | Net new difference | Cost-weighted, Distill / Rovo | Cost-weighted difference |\n|---|---|---|---|---|\n`;
+for (const t of tasks) {
+  const nd = med(t, 'distill', 'netNewTokens'), nr = med(t, 'rovo', 'netNewTokens'), cd = med(t, 'distill', 'costUnits'), cr = med(t, 'rovo', 'costUnits');
+  md += `| ${t} | ${fmt(nd)} / ${fmt(nr)} | ${diff(nd, nr)} | ${fmt(cd)} / ${fmt(cr)} | ${cd === null || cr === null ? 'n/a' : diff(cd, cr, pct1)} |\n`;
+}
+
+// Regression check for BOTH sides against the round before (rule fixed in JOURNAL before RETEST6): a side that loses
+// correct runs, or whose median total rises by more than 10%, is flagged. A Rovo regression means the guide change hurt
+// Rovo, and is not counted as a Distill win.
+if (ROUND > 5) {
+  const prevRows = JSON.parse(fs.readFileSync(path.join(__dirname, `retest${PREV}-results.json`), 'utf8'));
+  const pv = (t, side) => prevRows.filter((r) => r.task === t && r.side === side);
+  md += (ROUND === 7 ? `\n## Against RETEST6 (context only: the setup differs, not just the guides. Here both tools are always loaded, Rovo is a direct server with its write tools switched off, and the guides drop the loading section. A change below cannot be put down to any one cause.)\n\n`
+    : ROUND === 10 ? `\n## Against RETEST9 (context only: Haiku there, Sonnet here, and a newer Distill app; a change below cannot be put down to any one cause)\n\n`
+    : ROUND === 9 ? `\n## Against RETEST8 (same harness and Distill side; only Rovo's comment-cut tip and the word "first" in Rovo's rules changed): did anything get worse, on either side?\n\n`
+    : ROUND === 8 ? `\n## Against RETEST6 (context only: same guides plus one paragraph, but a different Rovo server, file tools allowed for both, and a new Distill docs example. A change below cannot be put down to any one cause.)\n\n`
+    : `\n## Against RETEST${PREV} (same harness; only the guides changed): did anything get worse, on either side?\n\n`)
+     + `| Q | Distill correct, before / now | Distill median, before / now | Change | Rovo correct, before / now | Rovo median, before / now | Change | Flags |\n|---|---|---|---|---|---|---|---|\n`;
+  const flags = [];
+  for (const t of tasks) {
+    const row = {};
+    for (const side of ['distill', 'rovo']) {
+      const a = median(pv(t, side).map((r) => r.totalTokens)), b = med(t, side, 'totalTokens');
+      const ca = pv(t, side).filter((r) => r.correct).length / Math.max(1, pv(t, side).length), cb = xs(t, side).filter((r) => r.correct).length / Math.max(1, xs(t, side).length);
+      row[side] = { a, b, ca: `${pv(t, side).filter((r) => r.correct).length}/${pv(t, side).length}`, cb: `${xs(t, side).filter((r) => r.correct).length}/${xs(t, side).length}`,
+        worse: cb < ca ? 'fewer correct' : pct(b, a) < -TIE ? 'tokens up more than 10%' : '' };
+    }
+    const f = ['distill', 'rovo'].filter((s) => row[s].worse).map((s) => `${s === 'rovo' ? 'Rovo' : 'Distill'}: ${row[s].worse}`).join('; ');
+    if (f) flags.push(`${t} (${f})`);
+    md += `| ${t} | ${row.distill.ca} / ${row.distill.cb} | ${fmt(row.distill.a)} / ${fmt(row.distill.b)} | ${diff(row.distill.b, row.distill.a)} | `
+       + `${row.rovo.ca} / ${row.rovo.cb} | ${fmt(row.rovo.a)} / ${fmt(row.rovo.b)} | ${diff(row.rovo.b, row.rovo.a)} | ${f || '-'} |\n`;
+  }
+  md += `\n${flags.length ? `Flagged (got worse against RETEST${PREV}): ${flags.join(', ')}. With ${runsWord} one extra turn moves a median a lot, so a flag is a prompt to look, not proof of harm.` : 'Nothing flagged on either side.'}\n`;
+}
+
+md += `\n## Against race round 2 (context only)\n\nRound 2 differs in three ways at once: Rovo had no guide, Distill was v2.5 with no SKILL.md, and racers ran as subagents (1 run a side). `
+   + `So a change here cannot be put down to any one cause; for example S2 moved mainly because v2.15 added readTicket.\n\n| Q | Round 2 difference (Distill vs Rovo) | RETEST${ROUND} difference | Round 2 correct (D / R) | RETEST${ROUND} correct (D / R) |\n|---|---|---|---|---|\n`;
+for (const t of tasks) {
+  const d2 = race.find((r) => r.task === t && r.side === 'distill'), r2 = race.find((r) => r.task === t && r.side === 'rovo');
+  md += `| ${t} | ${d2 && r2 ? diff(d2.totalTokens, r2.totalTokens) : '-'} | ${diff(per[t].d, per[t].r)} | ${d2 && r2 ? `${d2.correct ? 1 : 0}/1 / ${r2.correct ? 1 : 0}/1` : '-'} | ${per[t].cD}/${per[t].n} / ${per[t].cR}/${per[t].nR} |\n`;
+}
+
+md += `\n## Per run\n\n| Q | Side | Run | Correct | Total tokens | Net new | Cost-weighted | Turns | Tool calls | Jira data chars | Emails seen | Seconds |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
+for (const r of rows) md += `| ${r.task} | ${r.side} | ${r.run} | ${r.correct ? 'yes' : '**NO**'} | ${fmt(r.totalTokens)} | ${fmt(r.netNewTokens)} | ${fmt(r.costUnits)} | ${r.turns} | ${r.toolCalls} | ${fmt(r.resultChars)} | ${r.emails} | ${r.secs} |\n`;
+fs.writeFileSync(path.join(__dirname, '..', 'docs', 'evidence', `RETEST${ROUND}-REPORT.md`), md);
+console.log(md.split('## Extra lines')[0]);

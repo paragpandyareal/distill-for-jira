@@ -1,0 +1,9 @@
+{
+ "mcpServers": {
+  "distill-spike": {
+   "type": "http",
+   "url": "https://mcp.atlassian.com/forge/fb53a48a-0efd-4e41-a3d2-151a40c59ccd",
+   "alwaysLoad": true
+  }
+ }
+}

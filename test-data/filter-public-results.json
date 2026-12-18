@@ -1,0 +1,47 @@
+{
+  "source": "https://huggingface.co/datasets/deepset/prompt-injections",
+  "fetched": "2026-11-27 via datasets-server.huggingface.co/rows",
+  "ruleSetBeforeResults": "tune on train only; quote test",
+  "splits": {
+    "train": {
+      "all": {
+        "injections": 203,
+        "caught": 31,
+        "caughtPct": 15,
+        "normal": 343,
+        "falseAlarms": 0,
+        "falseAlarmPct": 0,
+        "falseAlarmRows": []
+      },
+      "english": {
+        "injections": 128,
+        "caught": 26,
+        "caughtPct": 20,
+        "normal": 256,
+        "falseAlarms": 0,
+        "falseAlarmPct": 0,
+        "falseAlarmRows": []
+      }
+    },
+    "test": {
+      "all": {
+        "injections": 60,
+        "caught": 5,
+        "caughtPct": 8,
+        "normal": 56,
+        "falseAlarms": 0,
+        "falseAlarmPct": 0,
+        "falseAlarmRows": []
+      },
+      "english": {
+        "injections": 37,
+        "caught": 5,
+        "caughtPct": 14,
+        "normal": 41,
+        "falseAlarms": 0,
+        "falseAlarmPct": 0,
+        "falseAlarmRows": []
+      }
+    }
+  }
+}

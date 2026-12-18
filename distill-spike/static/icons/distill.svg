@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Distill">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6E5DC6"/>
+      <stop offset="1" stop-color="#1D9AAA"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE380"/>
+      <stop offset="1" stop-color="#FFAB00"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- many small dots (lots of data) going into a funnel -->
+  <g fill="#FFFFFF" opacity="0.75">
+    <circle cx="17" cy="12" r="2.2"/><circle cx="25" cy="10" r="2.2"/><circle cx="32" cy="12" r="2.2"/>
+    <circle cx="39" cy="10" r="2.2"/><circle cx="47" cy="12" r="2.2"/>
+  </g>
+  <path d="M12 18 H52 L37 35 V43 L27 47 V35 Z" fill="#FFFFFF"/>
+  <!-- one drop (the small answer) comes out -->
+  <path d="M32 49 C32 49 26.5 55 26.5 58 A5.5 5.5 0 0 0 37.5 58 C37.5 55 32 49 32 49 Z" fill="url(#drop)"/>
+</svg>

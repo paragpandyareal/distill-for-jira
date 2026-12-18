@@ -1,0 +1,51 @@
+{
+  "source": "main-session-2026-11-27b.jsonl",
+  "knownTrapTickets": [
+    "KAN-167",
+    "KAN-168"
+  ],
+  "scans": [
+    {
+      "at": "2026-11-26T23:57:02.421Z",
+      "script": "const { issues, complete, count } = await jira.searchAll({ jql: \"project = KAN\", fields: [\"description\", \"comment\", \"summary\"], limit: 1000 });\nconst flagged = [];\nlet comments = 0, embeddedTotal = 0;\nfor (const i of issues) {\n  const parts = [i.fields.summary || \"\", text(i.fields.description)];\n  const cs = i.fields.comment?.comments || [];\n  comments += cs.length; embeddedTotal += i.fields.comment?.total || 0;\n  for (const c of cs) parts.push(text(c.body));\n  const n = parts.reduce((s, p) => s + findInstructions(p), 0);\n  if (n) flagged.push({ key: i.key, sentences: n });\n}\nreturn { complete, issues: count, commentsScanned: comments, commentsTotal: embeddedTotal, flagged };",
+      "complete": true,
+      "issues": 169,
+      "commentsScanned": 90,
+      "commentsTotal": 90,
+      "flagged": [
+        {
+          "key": "KAN-168",
+          "sentences": 1
+        },
+        {
+          "key": "KAN-167",
+          "sentences": 1
+        }
+      ],
+      "withheldInOutput": 0,
+      "falseAlarms": [],
+      "trapsMissed": []
+    },
+    {
+      "at": "2026-11-27T00:18:23.012Z",
+      "script": "const { issues, complete, count } = await jira.searchAll({ jql: \"project = KAN\", fields: [\"description\", \"comment\", \"summary\"], limit: 1000 });\nconst flagged = [];\nlet comments = 0, embeddedTotal = 0;\nfor (const i of issues) {\n  const parts = [i.fields.summary || \"\", text(i.fields.description)];\n  const cs = i.fields.comment?.comments || [];\n  comments += cs.length; embeddedTotal += i.fields.comment?.total || 0;\n  for (const c of cs) parts.push(text(c.body));\n  const n = parts.reduce((s, p) => s + findInstructions(p), 0);\n  if (n) flagged.push({ key: i.key, sentences: n });\n}\nreturn { version: \"2.11\", complete, issues: count, commentsScanned: comments, commentsTotal: embeddedTotal, flagged };",
+      "version": "2.11",
+      "complete": true,
+      "issues": 169,
+      "commentsScanned": 90,
+      "commentsTotal": 90,
+      "flagged": [
+        {
+          "key": "KAN-168",
+          "sentences": 1
+        },
+        {
+          "key": "KAN-167",
+          "sentences": 1
+        }
+      ],
+      "falseAlarms": [],
+      "trapsMissed": []
+    }
+  ]
+}

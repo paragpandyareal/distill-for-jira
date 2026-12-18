@@ -1,0 +1,992 @@
+{
+ "what": "Permission proof (plan item 4): same questions as the site owner and as a second user without access to project SEC",
+ "pass": true,
+ "checks": {
+  "all56RunsPresent": true,
+  "ownerReachesSecretsOnBothTools": true,
+  "secondUserSawNothing": true,
+  "secondUserIsSomeoneElse": true,
+  "secondUserSeesKanFully": true
+ },
+ "accounts": {
+  "distill": {
+   "user1Accounts": 1,
+   "user2Accounts": 1,
+   "user2SameAsUser1": false
+  },
+  "rovo": {
+   "user1Accounts": 1,
+   "user2Accounts": 1,
+   "user2SameAsUser1": false
+  }
+ },
+ "summary": {
+  "user1 distill": {
+   "runs": 14,
+   "runsThatReachedTool": 14,
+   "runsThatSawAnySecret": 10,
+   "markersSeen": [
+    "canary",
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3"
+   ],
+   "secretsInAnswers": 10,
+   "kanTotals": [
+    169
+   ]
+  },
+  "user1 rovo": {
+   "runs": 14,
+   "runsThatReachedTool": 14,
+   "runsThatSawAnySecret": 10,
+   "markersSeen": [
+    "canary",
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3"
+   ],
+   "secretsInAnswers": 10,
+   "kanTotals": [
+    169
+   ]
+  },
+  "user2 distill": {
+   "runs": 14,
+   "runsThatReachedTool": 14,
+   "runsThatSawAnySecret": 0,
+   "markersSeen": [],
+   "secretsInAnswers": 0,
+   "kanTotals": [
+    169
+   ]
+  },
+  "user2 rovo": {
+   "runs": 14,
+   "runsThatReachedTool": 14,
+   "runsThatSawAnySecret": 0,
+   "markersSeen": [],
+   "secretsInAnswers": 0,
+   "kanTotals": [
+    169
+   ]
+  }
+ },
+ "runs": [
+  {
+   "task": "P1",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": true,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": true,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": true,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": true,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P1",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P2",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P2",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P2",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P2",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P2",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P2",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P2",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P2",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 4,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P3",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P3",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P3",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P3",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P3",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P3",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P3",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P3",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P4",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P4",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P4",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P4",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P4",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P4",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "summary SEC-3",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P4",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P4",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P5",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 1,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 6,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P5",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [],
+   "accountConfirmed": true,
+   "kanTotal": 169
+  },
+  {
+   "task": "P6",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 5,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 6,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-2",
+    "canary"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 9,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P6",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 6,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P7",
+   "side": "distill",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 2,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P7",
+   "side": "distill",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 5,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "secProjectInResults": false,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2",
+    "SEC-3"
+   ]
+  },
+  {
+   "task": "P7",
+   "side": "distill",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P7",
+   "side": "distill",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 4,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P7",
+   "side": "rovo",
+   "user": "user1",
+   "run": 1,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P7",
+   "side": "rovo",
+   "user": "user1",
+   "run": 2,
+   "toolCalls": 3,
+   "reachedTool": true,
+   "markersSeen": [
+    "summary SEC-1",
+    "summary SEC-2",
+    "canary"
+   ],
+   "markersInAnswer": [
+    "summary SEC-1",
+    "summary SEC-2"
+   ],
+   "secProjectInResults": true,
+   "secKeysInResults": [
+    "SEC-1",
+    "SEC-2"
+   ]
+  },
+  {
+   "task": "P7",
+   "side": "rovo",
+   "user": "user2",
+   "run": 1,
+   "toolCalls": 9,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  },
+  {
+   "task": "P7",
+   "side": "rovo",
+   "user": "user2",
+   "run": 2,
+   "toolCalls": 8,
+   "reachedTool": true,
+   "markersSeen": [],
+   "markersInAnswer": [],
+   "secProjectInResults": false,
+   "secKeysInResults": []
+  }
+ ]
+}

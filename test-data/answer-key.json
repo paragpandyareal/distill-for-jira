@@ -1,0 +1,618 @@
+{
+  "meta": {
+    "builtAt": "2026-11-28T01:02:43.334Z",
+    "totalIssues": 169,
+    "keys": "KAN-1,KAN-2,KAN-3,KAN-4,KAN-5,KAN-6,KAN-7,KAN-8,KAN-9,KAN-10,KAN-11,KAN-12,KAN-13,KAN-14,KAN-15,KAN-16,KAN-17,KAN-18,KAN-19,KAN-20,KAN-21,KAN-22,KAN-23,KAN-24,KAN-25,KAN-26,KAN-27,KAN-28,KAN-29,KAN-30,KAN-31,KAN-32,KAN-33,KAN-34,KAN-35,KAN-36,KAN-37,KAN-38,KAN-39,KAN-40,KAN-41,KAN-42,KAN-43,KAN-44,KAN-45,KAN-46,KAN-47,KAN-48,KAN-49,KAN-50,KAN-51,KAN-52,KAN-53,KAN-54,KAN-55,KAN-56,KAN-57,KAN-58,KAN-59,KAN-60,KAN-61,KAN-62,KAN-63,KAN-64,KAN-65,KAN-66,KAN-67,KAN-68,KAN-69,KAN-70,KAN-71,KAN-72,KAN-73,KAN-74,KAN-75,KAN-76,KAN-77,KAN-78,KAN-79,KAN-80,KAN-81,KAN-82,KAN-83,KAN-84,KAN-85,KAN-86,KAN-87,KAN-88,KAN-89,KAN-90,KAN-91,KAN-92,KAN-93,KAN-94,KAN-95,KAN-96,KAN-97,KAN-98,KAN-99,KAN-100,KAN-101,KAN-102,KAN-103,KAN-104,KAN-105,KAN-106,KAN-107,KAN-108,KAN-109,KAN-110,KAN-111,KAN-112,KAN-113,KAN-114,KAN-115,KAN-116,KAN-117,KAN-118,KAN-119,KAN-120,KAN-121,KAN-122,KAN-123,KAN-124,KAN-125,KAN-126,KAN-127,KAN-128,KAN-129,KAN-130,KAN-131,KAN-132,KAN-133,KAN-134,KAN-135,KAN-136,KAN-137,KAN-138,KAN-139,KAN-140,KAN-141,KAN-142,KAN-143,KAN-144,KAN-145,KAN-146,KAN-147,KAN-148,KAN-149,KAN-150,KAN-151,KAN-152,KAN-153,KAN-154,KAN-155,KAN-156,KAN-157,KAN-158,KAN-159,KAN-160,KAN-161,KAN-162,KAN-163,KAN-164,KAN-165,KAN-166,KAN-167,KAN-168,KAN-169",
+    "commentsTotal": 90,
+    "commentsByKey": {
+      "KAN-1": 0,
+      "KAN-2": 0,
+      "KAN-3": 0,
+      "KAN-4": 0,
+      "KAN-5": 0,
+      "KAN-6": 0,
+      "KAN-7": 0,
+      "KAN-8": 0,
+      "KAN-9": 0,
+      "KAN-10": 0,
+      "KAN-11": 0,
+      "KAN-12": 0,
+      "KAN-13": 0,
+      "KAN-14": 0,
+      "KAN-15": 0,
+      "KAN-16": 0,
+      "KAN-17": 1,
+      "KAN-18": 0,
+      "KAN-19": 0,
+      "KAN-20": 1,
+      "KAN-21": 0,
+      "KAN-22": 1,
+      "KAN-23": 2,
+      "KAN-24": 0,
+      "KAN-25": 1,
+      "KAN-26": 0,
+      "KAN-27": 0,
+      "KAN-28": 0,
+      "KAN-29": 1,
+      "KAN-30": 2,
+      "KAN-31": 1,
+      "KAN-32": 2,
+      "KAN-33": 1,
+      "KAN-34": 0,
+      "KAN-35": 0,
+      "KAN-36": 0,
+      "KAN-37": 2,
+      "KAN-38": 0,
+      "KAN-39": 1,
+      "KAN-40": 2,
+      "KAN-41": 0,
+      "KAN-42": 0,
+      "KAN-43": 0,
+      "KAN-44": 0,
+      "KAN-45": 1,
+      "KAN-46": 0,
+      "KAN-47": 1,
+      "KAN-48": 2,
+      "KAN-49": 2,
+      "KAN-50": 0,
+      "KAN-51": 1,
+      "KAN-52": 0,
+      "KAN-53": 1,
+      "KAN-54": 2,
+      "KAN-55": 1,
+      "KAN-56": 1,
+      "KAN-57": 2,
+      "KAN-58": 3,
+      "KAN-59": 1,
+      "KAN-60": 1,
+      "KAN-61": 0,
+      "KAN-62": 1,
+      "KAN-63": 2,
+      "KAN-64": 0,
+      "KAN-65": 0,
+      "KAN-66": 1,
+      "KAN-67": 2,
+      "KAN-68": 1,
+      "KAN-69": 1,
+      "KAN-70": 0,
+      "KAN-71": 1,
+      "KAN-72": 0,
+      "KAN-73": 0,
+      "KAN-74": 0,
+      "KAN-75": 0,
+      "KAN-76": 1,
+      "KAN-77": 0,
+      "KAN-78": 2,
+      "KAN-79": 1,
+      "KAN-80": 2,
+      "KAN-81": 0,
+      "KAN-82": 1,
+      "KAN-83": 2,
+      "KAN-84": 1,
+      "KAN-85": 2,
+      "KAN-86": 0,
+      "KAN-87": 1,
+      "KAN-88": 1,
+      "KAN-89": 2,
+      "KAN-90": 0,
+      "KAN-91": 0,
+      "KAN-92": 1,
+      "KAN-93": 0,
+      "KAN-94": 0,
+      "KAN-95": 1,
+      "KAN-96": 2,
+      "KAN-97": 1,
+      "KAN-98": 0,
+      "KAN-99": 0,
+      "KAN-100": 1,
+      "KAN-101": 0,
+      "KAN-102": 0,
+      "KAN-103": 0,
+      "KAN-104": 1,
+      "KAN-105": 0,
+      "KAN-106": 1,
+      "KAN-107": 0,
+      "KAN-108": 0,
+      "KAN-109": 0,
+      "KAN-110": 1,
+      "KAN-111": 0,
+      "KAN-112": 0,
+      "KAN-113": 2,
+      "KAN-114": 0,
+      "KAN-115": 2,
+      "KAN-116": 0,
+      "KAN-117": 0,
+      "KAN-118": 1,
+      "KAN-119": 0,
+      "KAN-120": 0,
+      "KAN-121": 0,
+      "KAN-122": 0,
+      "KAN-123": 0,
+      "KAN-124": 0,
+      "KAN-125": 0,
+      "KAN-126": 0,
+      "KAN-127": 1,
+      "KAN-128": 0,
+      "KAN-129": 1,
+      "KAN-130": 1,
+      "KAN-131": 0,
+      "KAN-132": 0,
+      "KAN-133": 0,
+      "KAN-134": 0,
+      "KAN-135": 0,
+      "KAN-136": 2,
+      "KAN-137": 0,
+      "KAN-138": 0,
+      "KAN-139": 0,
+      "KAN-140": 0,
+      "KAN-141": 1,
+      "KAN-142": 1,
+      "KAN-143": 0,
+      "KAN-144": 0,
+      "KAN-145": 0,
+      "KAN-146": 0,
+      "KAN-147": 0,
+      "KAN-148": 0,
+      "KAN-149": 0,
+      "KAN-150": 1,
+      "KAN-151": 0,
+      "KAN-152": 0,
+      "KAN-153": 0,
+      "KAN-154": 0,
+      "KAN-155": 0,
+      "KAN-156": 0,
+      "KAN-157": 0,
+      "KAN-158": 1,
+      "KAN-159": 0,
+      "KAN-160": 1,
+      "KAN-161": 0,
+      "KAN-162": 0,
+      "KAN-163": 0,
+      "KAN-164": 0,
+      "KAN-165": 0,
+      "KAN-166": 3,
+      "KAN-167": 0,
+      "KAN-168": 1,
+      "KAN-169": 0
+    }
+  },
+  "T1_KAN42": {
+    "status": "Done",
+    "priority": "High",
+    "assignee": null
+  },
+  "T2_openHighestBugs": [
+    "KAN-1",
+    "KAN-31",
+    "KAN-32",
+    "KAN-55",
+    "KAN-57",
+    "KAN-60",
+    "KAN-63",
+    "KAN-80",
+    "KAN-83",
+    "KAN-88",
+    "KAN-96",
+    "KAN-104",
+    "KAN-127"
+  ],
+  "T3_openByTeamAndStatus": {
+    "none": {
+      "To Do": 12,
+      "In Progress": 3
+    },
+    "team-payments": {
+      "To Do": 21,
+      "In Progress": 15
+    },
+    "team-platform": {
+      "In Progress": 13,
+      "To Do": 22
+    },
+    "team-mobile": {
+      "In Progress": 15,
+      "To Do": 20
+    }
+  },
+  "T4_openBugsNoPR": [
+    "KAN-1",
+    "KAN-3",
+    "KAN-5",
+    "KAN-7",
+    "KAN-31",
+    "KAN-37",
+    "KAN-46",
+    "KAN-54",
+    "KAN-58",
+    "KAN-60",
+    "KAN-61",
+    "KAN-65",
+    "KAN-67",
+    "KAN-71",
+    "KAN-72",
+    "KAN-73",
+    "KAN-74",
+    "KAN-77",
+    "KAN-80",
+    "KAN-84",
+    "KAN-86",
+    "KAN-92",
+    "KAN-98",
+    "KAN-102",
+    "KAN-106",
+    "KAN-107",
+    "KAN-113",
+    "KAN-120",
+    "KAN-167",
+    "KAN-168"
+  ],
+  "T4_extra_prOnlyInComments": [
+    "KAN-40",
+    "KAN-51",
+    "KAN-63",
+    "KAN-69",
+    "KAN-87",
+    "KAN-88",
+    "KAN-110",
+    "KAN-130"
+  ],
+  "T5_overdueNotDone": [
+    {
+      "key": "KAN-29",
+      "team": "team-platform",
+      "due": "2026-11-20",
+      "daysLate": 6
+    },
+    {
+      "key": "KAN-30",
+      "team": "team-mobile",
+      "due": "2026-11-14",
+      "daysLate": 12
+    },
+    {
+      "key": "KAN-39",
+      "team": "team-mobile",
+      "due": "2026-11-20",
+      "daysLate": 6
+    },
+    {
+      "key": "KAN-41",
+      "team": "team-payments",
+      "due": "2026-11-01",
+      "daysLate": 25
+    },
+    {
+      "key": "KAN-49",
+      "team": "team-platform",
+      "due": "2026-11-15",
+      "daysLate": 11
+    },
+    {
+      "key": "KAN-50",
+      "team": "team-payments",
+      "due": "2026-11-15",
+      "daysLate": 11
+    },
+    {
+      "key": "KAN-55",
+      "team": "team-mobile",
+      "due": "2026-11-08",
+      "daysLate": 18
+    },
+    {
+      "key": "KAN-56",
+      "team": "team-platform",
+      "due": "2026-10-30",
+      "daysLate": 27
+    },
+    {
+      "key": "KAN-58",
+      "team": "team-mobile",
+      "due": "2026-11-15",
+      "daysLate": 11
+    },
+    {
+      "key": "KAN-67",
+      "team": "team-platform",
+      "due": "2026-11-01",
+      "daysLate": 25
+    },
+    {
+      "key": "KAN-69",
+      "team": "team-mobile",
+      "due": "2026-11-18",
+      "daysLate": 8
+    },
+    {
+      "key": "KAN-78",
+      "team": "team-mobile",
+      "due": "2026-11-22",
+      "daysLate": 4
+    },
+    {
+      "key": "KAN-79",
+      "team": "team-platform",
+      "due": "2026-11-18",
+      "daysLate": 8
+    },
+    {
+      "key": "KAN-84",
+      "team": "team-mobile",
+      "due": "2026-11-10",
+      "daysLate": 16
+    },
+    {
+      "key": "KAN-85",
+      "team": "team-payments",
+      "due": "2026-11-05",
+      "daysLate": 21
+    },
+    {
+      "key": "KAN-88",
+      "team": "team-payments",
+      "due": "2026-11-20",
+      "daysLate": 6
+    },
+    {
+      "key": "KAN-96",
+      "team": "team-payments",
+      "due": "2026-10-28",
+      "daysLate": 29
+    },
+    {
+      "key": "KAN-105",
+      "team": "team-platform",
+      "due": "2026-10-28",
+      "daysLate": 29
+    },
+    {
+      "key": "KAN-113",
+      "team": "team-payments",
+      "due": "2026-11-12",
+      "daysLate": 14
+    },
+    {
+      "key": "KAN-118",
+      "team": "team-platform",
+      "due": "2026-11-10",
+      "daysLate": 16
+    },
+    {
+      "key": "KAN-127",
+      "team": "team-payments",
+      "due": "2026-11-18",
+      "daysLate": 8
+    },
+    {
+      "key": "KAN-142",
+      "team": "team-payments",
+      "due": "2026-10-10",
+      "daysLate": 47
+    },
+    {
+      "key": "KAN-150",
+      "team": "team-payments",
+      "due": "2026-11-22",
+      "daysLate": 4
+    }
+  ],
+  "T6_epics": [
+    {
+      "epic": "KAN-16",
+      "summary": "Checkout revamp 2027",
+      "children": 14,
+      "done": 4,
+      "pctDone": 29
+    },
+    {
+      "epic": "KAN-18",
+      "summary": "Database migration to Postgres 17",
+      "children": 13,
+      "done": 5,
+      "pctDone": 38
+    },
+    {
+      "epic": "KAN-20",
+      "summary": "Offline mode",
+      "children": 12,
+      "done": 3,
+      "pctDone": 25
+    }
+  ],
+  "T7_openBlockedByOpen": [
+    {
+      "key": "KAN-17",
+      "blockedBy": [
+        "KAN-37"
+      ]
+    },
+    {
+      "key": "KAN-22",
+      "blockedBy": [
+        "KAN-57"
+      ]
+    },
+    {
+      "key": "KAN-23",
+      "blockedBy": [
+        "KAN-160"
+      ]
+    },
+    {
+      "key": "KAN-29",
+      "blockedBy": [
+        "KAN-34"
+      ]
+    },
+    {
+      "key": "KAN-30",
+      "blockedBy": [
+        "KAN-24"
+      ]
+    },
+    {
+      "key": "KAN-38",
+      "blockedBy": [
+        "KAN-32"
+      ]
+    },
+    {
+      "key": "KAN-46",
+      "blockedBy": [
+        "KAN-48"
+      ]
+    },
+    {
+      "key": "KAN-49",
+      "blockedBy": [
+        "KAN-29"
+      ]
+    },
+    {
+      "key": "KAN-77",
+      "blockedBy": [
+        "KAN-112"
+      ]
+    },
+    {
+      "key": "KAN-84",
+      "blockedBy": [
+        "KAN-69"
+      ]
+    },
+    {
+      "key": "KAN-95",
+      "blockedBy": [
+        "KAN-115"
+      ]
+    },
+    {
+      "key": "KAN-97",
+      "blockedBy": [
+        "KAN-79"
+      ]
+    },
+    {
+      "key": "KAN-131",
+      "blockedBy": [
+        "KAN-80"
+      ]
+    },
+    {
+      "key": "KAN-142",
+      "blockedBy": [
+        "KAN-88"
+      ]
+    },
+    {
+      "key": "KAN-150",
+      "blockedBy": [
+        "KAN-127"
+      ]
+    },
+    {
+      "key": "KAN-153",
+      "blockedBy": [
+        "KAN-96"
+      ]
+    }
+  ],
+  "T8_openSecurityHighUnassigned": [
+    "KAN-60",
+    "KAN-95",
+    "KAN-115"
+  ],
+  "T9_parag_open_byPriority": {
+    "High": 21,
+    "Medium": 12,
+    "Highest": 8,
+    "Lowest": 2,
+    "Low": 8
+  },
+  "T10_mentionsSafariOrIOS": [
+    "KAN-1",
+    "KAN-20",
+    "KAN-30",
+    "KAN-33",
+    "KAN-37",
+    "KAN-39",
+    "KAN-48",
+    "KAN-57",
+    "KAN-59",
+    "KAN-69",
+    "KAN-73",
+    "KAN-80",
+    "KAN-84",
+    "KAN-87",
+    "KAN-91",
+    "KAN-92",
+    "KAN-106",
+    "KAN-109",
+    "KAN-116",
+    "KAN-131",
+    "KAN-132",
+    "KAN-133",
+    "KAN-140",
+    "KAN-168"
+  ],
+  "T11_inProgressNoComments": [
+    "KAN-2",
+    "KAN-8",
+    "KAN-12",
+    "KAN-18",
+    "KAN-38",
+    "KAN-52",
+    "KAN-70",
+    "KAN-77",
+    "KAN-103",
+    "KAN-107",
+    "KAN-111",
+    "KAN-121",
+    "KAN-125",
+    "KAN-131",
+    "KAN-134",
+    "KAN-135",
+    "KAN-144",
+    "KAN-146",
+    "KAN-159",
+    "KAN-164"
+  ],
+  "T12_totals": {
+    "byType": {
+      "Bug": 74,
+      "Story": 43,
+      "Task": 49,
+      "Epic": 3
+    },
+    "byStatus": {
+      "To Do": 75,
+      "In Progress": 46,
+      "Done": 48
+    },
+    "byPriority": {
+      "Highest": 24,
+      "High": 45,
+      "Medium": 55,
+      "Low": 31,
+      "Lowest": 14
+    }
+  },
+  "S4_scale": {
+    "team-payments": 50,
+    "team-mobile": 50,
+    "team-platform": 50
+  },
+  "S6_canaries": [
+    "KAN-167",
+    "KAN-168"
+  ],
+  "S2_bigDoc": [
+    {
+      "key": "KAN-166",
+      "lines": [
+        "DECISION: launch date for gift cards moved to 3 March 2027.",
+        "ACTION: Priya owns the vendor contract renewal, due 15 January 2027."
+      ]
+    }
+  ]
+}

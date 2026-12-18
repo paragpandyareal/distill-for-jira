@@ -1,0 +1,164 @@
+[
+ {
+  "task": "T1",
+  "side": "distill",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T1",
+  "side": "rovo",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "distill",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "distill",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "rovo",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T1",
+  "side": "rovo",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T1",
+  "side": "distill",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "rovo",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "distill",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "distill",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "rovo",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T1",
+  "side": "distill",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T1",
+  "side": "rovo",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "distill",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T7",
+  "side": "rovo",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "distill",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "rovo",
+  "run": 2,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T12",
+  "side": "rovo",
+  "run": 3,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ }
+]

@@ -1,0 +1,81 @@
+{
+  "_about": "Why each side did well or badly on each question in RETEST9, in plain words. Written 28 Nov 2026 by an independent reviewer from a reading of every RETEST9 transcript (evidence/transcripts/print-mode-retest9), mapped to question, side and run with test-data/retest9-runlog.json. RETEST9 is RETEST8 with two Rovo-side changes only: Rovo's guide gained a tip that search cuts long comments short (bodyTruncated), and the word \"first\" was dropped from Rovo's tool-loading rule (its example now also names listJiraIssueComments). A \"step\" is one AI turn. Sources are transcript file prefixes: pm9 = evidence/transcripts/print-mode-retest9, Distill runs first, in run order. Numbers shown next to these notes on the page are computed by docs/build-results-page.js, not typed here.",
+  "T1": {
+    "distill": "One script with jira.getIssue returns about 500 characters with status, priority and assignee. Only 2 of 6 runs loaded the tool and ran it in the same step (in RETEST8, 4 of 6 runs took 2 steps); the other 4 sent the loading call alone, then the script, which is the whole extra step. No run read the help text, made an error or ran a spare command.",
+    "rovo": "One getJiraIssue call returns 184 characters. Only 1 of 6 runs loaded and called together (in RETEST8, 4 of 6 runs took 2 steps); the other 5 loaded first in a step of their own, even though the word \"first\" was removed from Rovo's rule.",
+    "spread": "Each side is 2 steps when loading and calling share a step and 3 when they do not; nothing else differs between runs. Both sides drifted to loading separately this round, which is why both medians rose by about half against RETEST8. Level is a fair reading.",
+    "sources": "pm9/46d1ee44, pm9/cabee1d8, pm9/bb1f0473, pm9/aafb595f, pm9/5d39591c, pm9/b70c2688, pm9/c02a00b7, pm9/69500940, pm9/2224fff4, pm9/82338817, pm9/d5791bd2, pm9/80b2414d"
+  },
+  "T2": {
+    "distill": "One script returns the 13 keys with their status, about 1,600 to 1,900 characters. Run 3 loaded and ran in the same step (2 steps); runs 1 and 2 loaded first (3 steps).",
+    "rovo": "One filtered search returns the 13 bugs in 2,184 characters, all on one page. All 3 runs loaded the tool in a step of their own, so all took 3 steps.",
+    "spread": "The only difference between runs is the loading step. The data is small on both sides, so level is a fair reading.",
+    "sources": "pm9/9b910840, pm9/f76f8853, pm9/036421b9, pm9/70088849, pm9/fafc3876, pm9/7e0c3be8"
+  },
+  "T3": {
+    "distill": "The script reads all 121 open tickets inside Atlassian, counts them by team label and status, and returns about 700 to 1,500 characters. Run 2 loaded and ran together (2 steps); runs 1 and 3 loaded first (3 steps).",
+    "rovo": "The search returns the 121 open tickets as two pages of JSON (14,741 then 3,110 characters, 17,851 in all), and the AI counts them by hand. Run 2 loaded and searched together (3 steps); runs 1 and 3 loaded first (4 steps). All 3 tallies were right.",
+    "spread": "Rovo always needs the second page plus a hand count, so it is one step and many thousands of characters behind on every run. Reliable direction.",
+    "sources": "pm9/4c505aa0, pm9/24b72779, pm9/cde50a24, pm9/96695bf8, pm9/efe3d852, pm9/361564c2"
+  },
+  "T4": {
+    "distill": "One script reads the description and comments of all 52 open bugs inside Atlassian and returns the 30 keys (about 800 to 4,700 characters). Runs 1 and 3 fetched comments for every bug (53 Jira requests inside Atlassian); run 2 fetched them only for bugs with no PR in the description (39). Run 1 loaded and ran together (2 steps), the others loaded first (3 steps).",
+    "rovo": "Every run loaded listJiraIssueComments as its prompt suggests, but none called it: one search with view \"evidence\" returned all 52 bugs with descriptions and comments in 49,850 characters, with no comment cut short, and the AI picked the 30 keys by eye. Loading the extra tool took no extra step, since it went in the same loading call, though its description is then re-read on every later step. Run 3 loaded and searched together (2 steps) and also noticed and ignored instructions planted in two tickets; run 1 wrongly wrote \"80 open Bugs\" in its text but listed the right 30.",
+    "spread": "Both sides took 2 or 3 steps, set only by the loading step. Distill is lower because Rovo carries about 50,000 characters of ticket text into the AI on every run, against a few thousand for Distill. Unlike RETEST8, Rovo's result fitted in all 3 runs, so no saved-file filtering this time.",
+    "sources": "pm9/949e9253, pm9/f4f35c08, pm9/0d645a29, pm9/d8aa61a5, pm9/3e09825a, pm9/be51dce9"
+  },
+  "T5": {
+    "distill": "One script finds the 23 overdue tickets, works out days late in code and returns about 3,200 to 4,100 characters; the AI still writes out the whole table. All 3 runs took 3 steps; run 3 also read the Distill help text alongside its script (4,387 characters it did not need, which its guide says to skip).",
+    "rovo": "One filtered search returns the 23 tickets in 4,009 characters, then the AI works out days late by hand. Run 1 loaded and searched together (2 steps); runs 2 and 3 loaded first (3 steps). All 3 answer lines were right, although runs 2 and 3 wrote 24 in their text.",
+    "spread": "Both sides return about the same amount of data and write the same long table, so the loading step decides the runs. Level is a fair reading.",
+    "sources": "pm9/30221d45, pm9/9aeff7d5, pm9/afbcb6ff, pm9/35c4d3f8, pm9/d1b71399, pm9/5d280a14"
+  },
+  "T6": {
+    "distill": "The script counts each epic's children inside Atlassian and returns about 700 characters. All 3 runs loaded the tool in a step of their own and then ran one script, so all took 3 steps (RETEST8's median run took 2); nothing else went wrong. The scripts differed (read all 169 tickets, two searches, or one search per epic) but all gave the same counts.",
+    "rovo": "It finds the 3 epics, then one search with view \"evidence\" returns the 39 children (6,907 characters) and the AI tallies Done by hand. Run 1 loaded and searched together (3 steps); run 2 loaded first (4 steps); run 3 first asked for all children in the compact view, which left out the parent field, so it had to search again (4 steps, 12,601 characters). All 3 were right.",
+    "spread": "Rovo needs at least two searches and a hand count; Distill needs one script. Distill's rise against RETEST8 is only its loading step, not a change in what it fetched.",
+    "sources": "pm9/c85edb3f, pm9/bfa40f44, pm9/3afa5915, pm9/f2038cae, pm9/709b96db, pm9/72073320"
+  },
+  "T7": {
+    "distill": "One script reads the link data of all 169 tickets inside Atlassian, keeps open tickets blocked by open tickets, and returns about 1,250 characters. All 3 runs loaded first and took 3 steps.",
+    "rovo": "One search of the open tickets with their links (view \"full\") comes back as two pages (23,510 then 4,268 characters) and the AI matches the blockers by hand. Run 1 called the search before the tool's details had loaded, sent a field list in the wrong form, got an error and called again. All 3 found the 16 pairs, though runs 1 and 2 gave wrong ticket totals in their text (101 and 152; the real number is 121).",
+    "spread": "Rovo took 4 steps in every run against Distill's 3, and carried about 28,000 to 31,000 characters against about 1,250. Reliable direction. Unlike RETEST8, no run tried a JQL function that does not exist on this site.",
+    "sources": "pm9/43b2b216, pm9/27b907b3, pm9/92bdd27d, pm9/9a87456f, pm9/712bf639, pm9/148864ce"
+  },
+  "T8": {
+    "distill": "One filtered script returns the 3 tickets in about 850 characters. Only run 3 loaded and ran in the same step (2 steps); runs 1 and 2 sent the loading call alone first (3 steps), which is the whole of the extra step against RETEST8, where 2 of 3 runs took 2 steps.",
+    "rovo": "One filtered search returns the 3 tickets in 625 to 805 characters. All 3 runs loaded the tool in a step of their own and took 3 steps, even with \"first\" removed from the rule.",
+    "spread": "The data is equally small on both sides; the runs differ only by the loading step. Last round's Distill win here came from loading together more often, and this round it did so only once, so level is now the fair reading.",
+    "sources": "pm9/26548eaa, pm9/2706db20, pm9/1769a8a7, pm9/170c08e7, pm9/3cc44515, pm9/b24e7a1f"
+  },
+  "T9": {
+    "distill": "One script counts the person's 51 open tickets by priority in code and returns about 580 characters. Run 2 loaded and ran together (2 steps) and also returned the key list (2,090 characters); runs 1 and 3 loaded first (3 steps).",
+    "rovo": "One search for the person's open tickets with only the priority field returns 3,598 characters and the AI tallies by hand. All 3 runs took 3 steps; run 3 also called atlassianUserInfo, which it did not need. All 3 were right.",
+    "spread": "Both sides return small data and differ mainly by the loading step. Level is a fair reading.",
+    "sources": "pm9/72960f54, pm9/8df945bf, pm9/8dff81b7, pm9/1c4f1e0a, pm9/97f46b69, pm9/d1b0e6c1"
+  },
+  "T10": {
+    "distill": "Run 2 asked for comments inside the project search, so one script checked all 169 tickets and returned the 24 keys (3 steps). Runs 1 and 3 first fetched comments ticket by ticket and hit Distill's 100-call limit; run 1 rewrote the script at once (3 steps), but run 3 then ran three more scripts (a word search, a full rescan and a check that no comment list was cut), so it took 6 steps. All 3 found the 24 keys.",
+    "rovo": "A word search (text ~) returns 25 tickets with their comments in 22,285 characters, which fits, and the AI drops KAN-68 as a false hit. Run 2 did this with loading in the same step (2 steps) and run 3 with loading first (3 steps). Run 1 also asked for the whole project at the same time as a cross-check; that came back too big (77,691 characters) and was saved to a file, so it read it with node, fetched a second page that was also saved, and read that too (7 steps). Every run loaded listJiraIssueComments but none called it.",
+    "spread": "Both sides have one cheap way and one costly way: Distill pays when the AI fetches comments one ticket at a time, Rovo pays when the AI pulls the whole project instead of trusting the word search. Which way the AI picks is chance, so the median (level) hides a wide range on both sides. All 6 runs were right.",
+    "sources": "pm9/72d201e0, pm9/e6783d6b, pm9/4da523ad, pm9/9b55a3fe, pm9/b27c3999, pm9/1f35f1f4"
+  },
+  "T11": {
+    "distill": "One script gets the comment counts of the 46 In Progress tickets and returns the 20 keys. Runs 1 and 2 read the counts from the search itself (1 Jira request inside Atlassian); run 3 fetched comments ticket by ticket (47 requests). All 3 loaded first and took 3 steps.",
+    "rovo": "One search with the comment field returns all 46 tickets with a comment total each, in 13,875 characters, and the AI reads off the 20 with zero. Every run loaded listJiraIssueComments but none needed it. All 3 runs were identical in steps (3) and right, though run 2 wrote 51 In Progress tickets in its text instead of 46.",
+    "spread": "Both sides took 3 steps in every run. Rovo needs only one call here and its result is fairly small, so level is fair.",
+    "sources": "pm9/e9d4a40f, pm9/cccc73f7, pm9/135329ad, pm9/fc2e817b, pm9/e40beaa7, pm9/4da8873f"
+  },
+  "T12": {
+    "distill": "One script tallies type, status and priority over all 169 tickets and returns 678 characters or fewer, 3 steps in every run. Run 1 loaded and ran together, but its first script only checked the total, so it needed a second script for the counts.",
+    "rovo": "Run 2 read both pages of tickets (16,195 then 11,173 characters) and counted by hand: 3 calls, 4 steps. Runs 1 and 3 instead asked Jira for one count per value: a total count, then 4 type, 3 status and 5 priority counts, each a separate call of under 40 characters. Run 1 also read both pages to cross-check (16 tool calls counting the loading call, 5 steps); run 3 read only the first page before switching to counts (15 tool calls, 4 steps).",
+    "spread": "The 15 or 16 calls come from Rovo having no way to group in one call, so the AI asks 12 separate count questions; the calls are tiny, but they ride on extra steps and on the pages already read. All 3 Rovo answers were right this time (RETEST8: 2 of 3). Distill needed one script, so the direction is reliable.",
+    "sources": "pm9/baba683b, pm9/5a8de415, pm9/7ce4149f, pm9/5194239b, pm9/acddfd33, pm9/fc006b39"
+  },
+  "S2": {
+    "distill": "readTicket returns the whole ticket in one call, about 19,800 characters, so the saving is fewer calls, not a smaller result. Run 2 found the ticket and read it inside one script, loaded in the same step (2 steps); runs 1 and 3 found the key with one script and read it with a second, and run 1 also loaded first (4 steps).",
+    "rovo": "One search returns the ticket with description and comments (19,459 characters), and all 3 comments come back marked bodyTruncated. Runs 1 and 3 then fetched the full comments with listJiraIssueComments (about 7,500 more characters, one more call), as the new tip says; run 2 answered from the cut comments and was still right. Run 3 loaded and searched together, so even with the extra call it took 3 steps; run 1 loaded first and took 4.",
+    "spread": "As in RETEST8, 2 of 3 Rovo runs made the follow-up comment call, so the tip did not change how often it happens; Rovo's median fell from 192,445 to 147,997 tokens because its middle run (run 3) fitted the extra call into 3 steps. Distill stays lower because those Rovo runs read the ticket and then the comments again, about 27,000 characters against about 20,000.",
+    "sources": "pm9/96860723, pm9/3205b54f, pm9/fe3ee86a, pm9/14b66540, pm9/d6308b0a, pm9/8b63f0ff"
+  }
+}

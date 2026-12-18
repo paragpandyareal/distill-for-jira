@@ -1,0 +1,20 @@
+[
+ {
+  "task": "T4",
+  "side": "distill",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ },
+ {
+  "task": "T4",
+  "side": "rovo",
+  "run": 1,
+  "code": 0,
+  "session": "00000000-0000-0000-0000-000000000000",
+  "reason": "completed",
+  "denials": []
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "mcpServers": {
+  "rovo-direct": {
+   "type": "http",
+   "url": "https://mcp.atlassian.com/v2/mcp",
+   "alwaysLoad": true
+  }
+ }
+}

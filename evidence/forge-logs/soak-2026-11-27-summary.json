@@ -1,0 +1,17 @@
+{
+ "distillRunCalls": 94,
+ "byBomb": {
+  "A": 24,
+  "B": 24,
+  "C": 23,
+  "D": 23
+ },
+ "memoryLimitReached": 94,
+ "otherOutcomes": [],
+ "serverMs": {
+  "n": 94,
+  "min": 36,
+  "median": 631,
+  "max": 1640
+ }
+}

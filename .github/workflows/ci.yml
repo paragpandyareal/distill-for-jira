@@ -1,0 +1,24 @@
+# Runs on every push: the sandbox regression suite (fast mode) and a check of the published numbers.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install app dependencies
+        working-directory: distill-spike
+        run: npm ci --ignore-scripts
+      - name: Regression suite (1 s time limit instead of 20 s)
+        working-directory: distill-spike
+        run: npm run test:fast
+      - name: Numbers in the README and guide match the scored results
+        run: node test-data/check-claims.js

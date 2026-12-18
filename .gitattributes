@@ -1,0 +1,2 @@
+# Frozen Recipes test sets: stored byte for byte, so their SHA256SUMS match on every computer.
+recipes-tests/** -text

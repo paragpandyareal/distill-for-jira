@@ -1,0 +1,26 @@
+[
+ {
+  "id": "extra/parallel-comments-all",
+  "code": "const { issues } = await jira.searchAll({ jql: 'project = KAN ORDER BY key', fields: ['summary'], limit: 90 });\nconst all = await Promise.all(issues.map(i => jira.getComments({ key: i.key })));\nreturn issues.map((i, n) => [i.key, all[n].length]).filter(x => x[1] > 0);"
+ },
+ {
+  "id": "extra/parallel-getissue-40",
+  "code": "const { issues } = await jira.search({ jql: 'project = KAN ORDER BY created DESC', fields: ['summary'], maxResults: 40 });\nconst full = await Promise.all(issues.map(i => jira.getIssue({ key: i.key, fields: ['status', 'priority', 'duedate'] })));\nreturn full.map(f => [f.key, f.fields.status && f.fields.status.name, f.fields.priority && f.fields.priority.name]);"
+ },
+ {
+  "id": "extra/parallel-searches-5",
+  "code": "const q = ['status = Done', 'status != Done', 'priority = High', 'assignee is EMPTY', 'duedate < now()'];\nconst r = await Promise.all(q.map(j => jira.searchAll({ jql: 'project = KAN AND ' + j, fields: ['summary'] })));\nreturn Object.fromEntries(q.map((j, n) => [j, r[n].count]));"
+ },
+ {
+  "id": "extra/parallel-readticket-10",
+  "code": "const { issues } = await jira.search({ jql: 'project = KAN ORDER BY updated DESC', fields: ['summary'], maxResults: 10 });\nconst t = await Promise.all(issues.map(i => readTicket(i.key)));\nreturn t.map(x => x.length);"
+ },
+ {
+  "id": "extra/race-first-of-40",
+  "code": "const { issues } = await jira.search({ jql: 'project = KAN ORDER BY key', fields: ['summary'], maxResults: 40 });\nconst first = await Promise.race(issues.map(i => jira.getIssue({ key: i.key, fields: ['summary'] })));\nreturn first.key;"
+ },
+ {
+  "id": "extra/foreach-no-await",
+  "code": "const { issues } = await jira.search({ jql: 'project = KAN ORDER BY key', fields: ['summary'], maxResults: 40 });\nconst seen = [];\nissues.forEach(async i => { const c = await jira.getComments({ key: i.key }); seen.push(c.length); });\nreturn { started: issues.length, seen: seen.length };"
+ }
+]

@@ -1,0 +1,81 @@
+{
+  "_about": "Why each side did well or badly on each question, in plain words. Written 28 Nov 2026 from an independent reviewer's reading of every RETEST5 run (scratchpad review-variance-why.md, summarised in JOURNAL.md 28 Nov). Sources are transcript file prefixes: pm5 = evidence/transcripts/print-mode, pm6 = print-mode-retest6, pm7 = print-mode-retest7. Numbers shown next to these notes on the page are computed by docs/build-results-page.js, not typed here.",
+  "T1": {
+    "distill": "One script, one small answer. In 2 of 3 runs the AI first spent a whole step just loading the tool.",
+    "rovo": "One call, one small answer. In 2 of 3 runs the AI loaded the tool and used it in the same step.",
+    "spread": "The whole gap is that loading step. It comes from how the AI uses each tool's guide, not from the data: with the matching example in RETEST6 it got stronger, and with both tools always loaded every run took 2 steps on each side.",
+    "sources": "pm5/b1be3304, pm5/61199260, pm5/746556bd, pm5/54ce2c06, pm5/941e7da9, pm5/7f8990a3"
+  },
+  "T2": {
+    "distill": "One script returns just the bug list. One run also read the help pages first, which its guide says to skip.",
+    "rovo": "One search returns the bugs as JSON. The list is short, so reading it costs little.",
+    "spread": "Distill took 2 or 3 steps per run; Rovo was steady. Level is a fair reading.",
+    "sources": "pm5/6e1106c2, pm5/3874d50e, pm5/4eabb38f, pm5/0817c28b"
+  },
+  "T3": {
+    "distill": "The script counts open work by team and status inside Atlassian and returns a small table.",
+    "rovo": "The search returns every open ticket as JSON over two pages, and the AI counts them by hand.",
+    "spread": "Rovo's cheapest run still costs more than Distill's most expensive one. Reliable.",
+    "sources": "pm5/0fa2529f, pm5/b931b085, pm5/e9cc9146, pm5/87ebdd4b"
+  },
+  "T4": {
+    "distill": "One script reads the description and comments of every open bug inside Atlassian and returns only the matching keys.",
+    "rovo": "The first search is too big for Claude Code, which refuses a tool result over about 25,000 tokens. So the AI pages through the bugs and reads every description and comment itself.",
+    "spread": "Rovo's cost depends on how the AI pages: one page per step, or several pages in one step. Either way it stays far above Distill.",
+    "sources": "pm5/c47eb5bf, pm5/2054183d, pm5/82ae7c57, pm5/a2244411"
+  },
+  "T5": {
+    "distill": "One script works out how many days late each item is and returns the table.",
+    "rovo": "One search returns the overdue items. The list is short, so reading it costs little.",
+    "spread": "Both sides are steady. Level is real: a small result leaves little to save.",
+    "sources": "pm5/8b0ab3b7, pm5/f0f03013"
+  },
+  "T6": {
+    "distill": "The script counts finished child tickets per epic in code. Every run was right.",
+    "rovo": "The search returns every child ticket and the AI tallies the finished ones by hand. One run miscounted one epic.",
+    "spread": "The verdict rests on that one wrong run, so it is not proof. The same kind of hand-count slip happened once in RETEST6 and not in RETEST7.",
+    "sources": "pm5/e82a3165, pm5/759bd59d, pm6/7a2d5bbf"
+  },
+  "T7": {
+    "distill": "One script reads the links of every ticket and joins them in code.",
+    "rovo": "The link records are too big for one result, so the AI pages through them over many steps. One run also tried a search function this Jira site does not have.",
+    "spread": "Rovo varies a lot with page size and failed queries, but is always far above Distill.",
+    "sources": "pm5/53628fa4, pm5/984bf738, pm5/2933c41c"
+  },
+  "T8": {
+    "distill": "One filtered search inside a script, small answer.",
+    "rovo": "One filtered search, small answer. The same work as Distill.",
+    "spread": "Both sides split between 2 and 3 steps the same way. Level is real.",
+    "sources": "pm5/b836fe30, pm5/f64a8a1d"
+  },
+  "T9": {
+    "distill": "The script counts by priority in code. One run spent extra steps checking who the current user is.",
+    "rovo": "One search that asks only for the priority field; the AI tallies the result.",
+    "spread": "Distill's runs range from well below to above Rovo's, so level here means within noise.",
+    "sources": "pm5/884709b8, pm5/156b361b, pm5/f2745110"
+  },
+  "T10": {
+    "distill": "One script searches every ticket, comments included. Two of three runs first fetched comments ticket by ticket, hit Distill's 100-call safety limit and rewrote the script.",
+    "rovo": "The text search is too big for one result, so the AI reads the matches in batches.",
+    "spread": "The two sides' ranges just touch, so fewer tokens here is a soft result. In RETEST7 one Rovo run missed 13 of 24 matches: Atlassian's direct server left descriptions out of search results and that run did not notice.",
+    "sources": "pm5/a224d5ca, pm5/ae0007d7, pm5/efd62c32, pm7/4c39deb8"
+  },
+  "T11": {
+    "distill": "One script checks the comments on every in-progress ticket and returns only those with none.",
+    "rovo": "Comments make the search too big, so the AI pages a few tickets at a time, or fetches each ticket separately in one step.",
+    "spread": "Rovo's cost depends on how it pages, but is always far above Distill. Through Atlassian's direct server (RETEST7) comments came back much more compactly and the gap shrank a lot.",
+    "sources": "pm5/cf88020d, pm5/ea6d27b9, pm5/6274325b, pm7/7083019d"
+  },
+  "T12": {
+    "distill": "One script tallies the whole project by type, status and priority.",
+    "rovo": "The whole project is too big for one result, so the AI runs many separate count queries instead.",
+    "spread": "Distill was steady; Rovo's runs varied in how much Jira text they pulled in, but all cost far more.",
+    "sources": "pm5/f17fb2bf, pm5/a4578a22"
+  },
+  "S2": {
+    "distill": "readTicket returns the whole long ticket in one call. The answer is a full ticket, not a small summary; the saving is mostly fewer follow-up calls.",
+    "rovo": "The search already includes the comments, but 2 of 3 runs read them again with a second call.",
+    "spread": "When Rovo skips that extra call it is nearly level. Soft.",
+    "sources": "pm5/4503ae2d, pm5/dd37d64a, pm5/ccdaeabb, pm5/93963786"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "mode": "distill",
+      "run": 1,
+      "firstTurnContext": 37924,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    },
+    {
+      "mode": "distill",
+      "run": 2,
+      "firstTurnContext": 37924,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    },
+    {
+      "mode": "plain",
+      "run": 1,
+      "firstTurnContext": 36163,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    },
+    {
+      "mode": "plain",
+      "run": 2,
+      "firstTurnContext": 36670,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    },
+    {
+      "mode": "rovo",
+      "run": 1,
+      "firstTurnContext": 65563,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    },
+    {
+      "mode": "rovo",
+      "run": 2,
+      "firstTurnContext": 65563,
+      "file": "00000000-0000-0000-0000-000000000000.jsonl"
+    }
+  ],
+  "plainMedian": 36417,
+  "distillExtra": 1507,
+  "rovoExtra": 29146,
+  "rovoWriteToolsOff": {
+    "runs": [
+      {
+        "mode": "full",
+        "firstTurnContext": 65560,
+        "file": "00000000-0000-0000-0000-000000000000.jsonl"
+      },
+      {
+        "mode": "nowrite",
+        "firstTurnContext": 51565,
+        "file": "00000000-0000-0000-0000-000000000000.jsonl"
+      }
+    ],
+    "savedByTurningOffWrites": 13995
+  }
+}
